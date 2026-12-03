@@ -1,0 +1,3300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Foodlens — everything about food, answered</title>
+<meta name="description" content="FOODLENS — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.">
+<meta property="og:title" content="Foodlens — everything about food, answered">
+<meta property="og:description" content="FOODLENS — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23D97757'/%3E%3Cpath d='M8 16c0-4.4 3.2-7.6 7.6-7.6 0 4.4-3.2 7.6-7.6 7.6Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* ---------------- tokens ---------------- */
+:root{
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-bubble:20px; --r-comp:26px; --r-card:16px;
+  --shadow:0 4px 24px rgba(31,26,18,.08);
+  --shadow-lg:0 12px 40px rgba(31,26,18,.16);
+  --artw:clamp(380px, 42vw, 600px);
+}
+:root[data-theme="light"]{
+  --bg:#F5F3EC; --side:#EDE9DE; --surface:#FDFCF8; --bubble:#E9E3D3;
+  --hover:rgba(31,30,29,.055); --text:#22201C; --text2:#6E675E; --text3:#9C9488;
+  --border:#DFD9CB; --border2:#EAE5D9;
+  --accent:#D97757; --accent-deep:#C4684A; --accent-ink:#8C4327;
+  --danger:#B23B2E;
+  --code-bg:#211F1C; --code-h:#2B2823; --code-t:#E8E4DC; --code-m:#A8A093;
+}
+:root[data-theme="dark"]{
+  --bg:#262624; --side:#1F1E1D; --surface:#2D2C28; --bubble:#34332E;
+  --hover:rgba(237,234,227,.06); --text:#EDEAE3; --text2:#A8A297; --text3:#7C766B;
+  --border:#3B3934; --border2:#33312C;
+  --accent:#E08B6B; --accent-deep:#D97E5E; --accent-ink:#E8A184;
+  --danger:#D97A6C;
+  --code-bg:#171614; --code-h:#242220; --code-t:#E4E0D7; --code-m:#8F897D;
+  --shadow:0 4px 24px rgba(0,0,0,.28);
+  --shadow-lg:0 12px 40px rgba(0,0,0,.45);
+}
+/* ---------------- base ---------------- */
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  font:16px/1.7 var(--sans); background:var(--bg); color:var(--text);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+::selection{background:color-mix(in srgb, var(--accent) 26%, transparent)}
+button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
+button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset:2px; border-radius:8px}
+.ic{display:block; flex:none}
+kbd{font:11px/1 var(--sans); color:var(--text3); border:1px solid var(--border); border-radius:6px; padding:3px 6px}
+::-webkit-scrollbar{width:9px; height:9px}
+::-webkit-scrollbar-thumb{background:var(--border); border-radius:99px; border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------------- shell ---------------- */
+#app{display:flex; height:100dvh; overflow:hidden}
+
+/* ---------------- sidebar ---------------- */
+.sidebar{
+  width:288px; flex:none; background:var(--side); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; padding:14px 12px 12px; transition:width .25s ease, transform .28s ease;
+  z-index:60;
+}
+.sb-brand{display:flex; align-items:center; gap:10px; padding:4px 8px 14px}
+.sb-brand .word{font:600 20px var(--serif); letter-spacing:-.01em}
+.sb-brand .sb-x{display:none; margin-left:auto}
+.sb-new{
+  display:flex; align-items:center; gap:9px; width:100%; padding:9px 13px;
+  border:1px solid var(--border); border-radius:999px; background:var(--surface);
+  font-size:14px; font-weight:600; transition:.15s ease;
+}
+.sb-new:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); background:var(--surface); box-shadow:var(--shadow)}
+.sb-new kbd{margin-left:auto}
+.sb-search{position:relative; margin-top:9px}
+.sb-search .ic{position:absolute; left:11px; top:50%; translate:0 -50%; color:var(--text3)}
+.sb-search input{
+  width:100%; background:transparent; border:1px solid var(--border); border-radius:999px;
+  padding:8px 12px 8px 36px; font:14px var(--sans); color:var(--text); transition:.15s ease;
+}
+.sb-search input::placeholder{color:var(--text3)}
+.sb-search input:focus{outline:none; border-color:color-mix(in srgb, var(--accent) 55%, var(--border))}
+.sb-scroll{flex:1; overflow-y:auto; margin:10px -6px 0; padding:0 6px}
+.sb-label{font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--text3); margin:14px 8px 4px}
+.sb-row{
+  display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px;
+  font-size:14px; cursor:pointer; transition:background .15s ease; position:relative;
+}
+.sb-row:hover{background:var(--hover)}
+.sb-row.active{background:var(--hover); font-weight:600}
+.sb-row .t{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sb-row .cr-menu{opacity:0; width:26px; height:26px; border-radius:7px; display:grid; place-items:center; color:var(--text3); transition:.15s ease}
+.sb-row:hover .cr-menu{opacity:1}
+.sb-row .cr-menu:hover{background:var(--hover); color:var(--text)}
+.cr-edit{flex:1; min-width:0; font:14px var(--sans); color:var(--text); background:var(--surface); border:1px solid var(--accent); border-radius:8px; padding:4px 8px}
+.sb-empty{font-size:13px; color:var(--text3); padding:10px; text-align:center}
+.sb-bottom{border-top:1px solid var(--border); padding-top:10px; margin-top:8px}
+.sb-profile{display:flex; align-items:center; gap:10px; padding:8px 8px 2px}
+.avatar{width:30px; height:30px; border-radius:50%; background:var(--accent); color:#FBF6EF; display:grid; place-items:center; font-size:13px; font-weight:700; flex:none}
+.sb-profile b{display:block; font-size:14px; line-height:1.25}
+.sb-profile span{font-size:12px; color:var(--text3)}
+/* rail mode (desktop collapsed) */
+.sb-rail{display:none; flex-direction:column; align-items:center; gap:6px; flex:1; padding-top:4px}
+.rail-btn{width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--text2); transition:.15s ease}
+.rail-btn:hover{background:var(--hover); color:var(--text)}
+.rail-dot{width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-size:13px; font-weight:700; color:var(--text2); background:var(--hover); border:1px solid var(--border); transition:.15s ease}
+.rail-dot.active{background:var(--accent); color:#FBF6EF; border-color:var(--accent)}
+.rail-sep{width:26px; height:1px; background:var(--border); margin:6px 0}
+#app.rail .sidebar{width:72px; padding:14px 10px}
+#app.rail .sb-brand .word, #app.rail .sb-new, #app.rail .sb-search, #app.rail .sb-scroll, #app.rail .sb-bottom{display:none}
+#app.rail .sb-rail{display:flex}
+
+/* mobile drawer */
+.backdrop{position:fixed; inset:0; background:rgba(22,19,14,.42); opacity:0; pointer-events:none; transition:.25s ease; z-index:55}
+.backdrop.show{opacity:1; pointer-events:auto}
+
+/* ---------------- header ---------------- */
+main{flex:1; min-width:0; position:relative; display:flex; flex-direction:column; transition:margin-right .3s ease}
+.topbar{height:56px; flex:none; display:flex; align-items:center; gap:6px; padding:0 14px}
+.tb-btn{width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:var(--text2); transition:.15s ease}
+.tb-btn:hover{background:var(--hover); color:var(--text)}
+.tb-center{flex:1; text-align:center; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; color:var(--text)}
+.tb-right{display:flex; align-items:center; gap:4px}
+.tb-avatar{width:32px; height:32px; margin-left:6px}
+
+/* ---------------- chat scroll ---------------- */
+.scroller{flex:1; overflow-y:auto; position:relative}
+.chatcol{max-width:768px; margin:0 auto; padding:26px 24px 200px; display:flex; flex-direction:column; row-gap:30px; min-height:100%}
+@keyframes msgin{from{opacity:0; transform:translateY(7px)}}
+.msg{animation:msgin .3s ease}
+
+/* user */
+.msg.user{align-self:flex-end; max-width:70%; position:relative}
+.msg.user .u-chips{display:flex; gap:6px; justify-content:flex-end; margin-bottom:7px; flex-wrap:wrap}
+.u-chip{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--text2); background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:4px 11px}
+.msg.user .bubble{background:var(--bubble); border-radius:var(--r-bubble); padding:11px 17px; white-space:pre-wrap; word-break:break-word; font-size:15.5px; line-height:1.65}
+.u-edit{position:absolute; left:-42px; top:8px; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:var(--text3); opacity:0; transition:.15s ease}
+.msg.user:hover .u-edit{opacity:1}
+.u-edit:hover{background:var(--hover); color:var(--text)}
+
+/* assistant */
+.msg.assistant{display:flex; gap:14px}
+.msg.assistant .av{flex:none; margin-top:3px}
+.msg-main{flex:1; min-width:0}
+.actions{display:flex; gap:2px; margin-top:9px; opacity:0; transition:opacity .15s ease}
+.msg.assistant:hover .actions, .msg.assistant:last-child .actions{opacity:1}
+.msg.streaming .actions{display:none}
+.a-btn{width:30px; height:30px; border-radius:8px; display:grid; place-items:center; color:var(--text3); transition:.15s ease}
+.a-btn:hover{background:var(--hover); color:var(--text)}
+.a-btn.on{color:var(--accent-ink)}
+.msg .a-regen{display:none}
+.msg:last-child .a-regen{display:grid}
+@keyframes blink{50%{opacity:0}}
+.cursor{display:inline-block; width:9px; height:1.05em; background:var(--accent); margin-left:3px; vertical-align:-.16em; border-radius:2px; animation:blink 1s steps(2) infinite}
+.thinking{display:flex; gap:6px; padding:12px 0}
+.thinking span{width:7px; height:7px; border-radius:50%; background:var(--text3); animation:dot 1.15s ease-in-out infinite}
+.thinking span:nth-child(2){animation-delay:.18s}
+.thinking span:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,100%{opacity:.25; transform:translateY(0)}40%{opacity:1; transform:translateY(-3px)}}
+
+/* ---------------- markdown ---------------- */
+.md{font-size:16px; line-height:1.7; word-wrap:break-word}
+.md p{margin:0 0 14px}
+.md > :last-child{margin-bottom:0}
+.md h2,.md h3,.md h4{font-family:var(--serif); font-weight:600; letter-spacing:-.01em; margin:6px 0 12px; line-height:1.3}
+.md h2{font-size:23px} .md h3{font-size:19.5px} .md h4{font-size:16.5px}
+.md ul,.md ol{margin:0 0 14px; padding-left:24px}
+.md li{margin:6px 0}
+.md li::marker{color:var(--text3)}
+.md ol li::marker{color:var(--accent-ink); font-weight:600}
+.md hr{border:none; border-top:1px solid var(--border); margin:18px 0}
+.md blockquote{margin:14px 0; padding:2px 0 2px 15px; border-left:2.5px solid var(--accent); color:var(--text2)}
+.md a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px}
+.md .ic{font:500 13.5px var(--mono); background:var(--hover); border:1px solid var(--border2); border-radius:6px; padding:1px 6px}
+.tbl{border:1px solid var(--border); border-radius:12px; overflow-x:auto; margin:4px 0 16px}
+.tbl table{width:100%; border-collapse:collapse; font-size:14px}
+.tbl th{font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text2); text-align:left; padding:9px 14px; border-bottom:1px solid var(--border)}
+.tbl td{padding:9px 14px; border-bottom:1px solid var(--border2); vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:nth-child(even){background:color-mix(in srgb, var(--hover) 55%, transparent)}
+.code{border-radius:14px; overflow:hidden; margin:4px 0 16px; border:1px solid var(--border)}
+.code-h{display:flex; align-items:center; justify-content:space-between; background:var(--code-h); color:var(--code-m); padding:7px 8px 7px 14px}
+.code-h > span{font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+.code-copy{display:flex; align-items:center; gap:6px; color:var(--code-m); font-size:12.5px; font-weight:600; padding:4px 9px; border-radius:8px; transition:.15s ease}
+.code-copy:hover{color:var(--code-t); background:rgba(255,255,255,.07)}
+.code pre{background:var(--code-bg); color:var(--code-t); padding:15px 18px; overflow-x:auto; font:13px/1.65 var(--mono)}
+
+/* artifact card inside chat */
+.art-card{
+  display:flex; align-items:center; gap:13px; margin-top:16px; padding:13px 15px;
+  border:1px solid var(--border); border-radius:14px; cursor:pointer; transition:.15s ease; width:100%; text-align:left;
+}
+.art-card:hover{background:var(--surface); border-color:color-mix(in srgb, var(--accent) 40%, var(--border)); box-shadow:var(--shadow); transform:translateY(-1px)}
+.art-card .a-ic{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent) 12%, transparent); flex:none}
+.art-card .a-k{display:block; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text3)}
+.art-card .a-t{font-size:14.5px; font-weight:600; line-height:1.35}
+.art-card .a-open{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--text2)}
+.art-card:hover .a-open{color:var(--accent-ink)}
+
+/* ---------------- empty state ---------------- */
+.empty{margin:auto; text-align:center; padding:20px 0 30px; width:100%; max-width:620px}
+.e-mark{margin-bottom:22px}
+.steam path{animation:steam 2.7s ease-in-out infinite; transform-box:fill-box}
+.steam .s2{animation-delay:.45s} .steam .s3{animation-delay:.9s}
+@keyframes steam{0%{transform:translateY(3px); opacity:.15}50%{opacity:.85}100%{transform:translateY(-5px); opacity:0}}
+.e-title{font:550 clamp(30px,4.4vw,40px)/1.15 var(--serif); letter-spacing:-.015em}
+.e-title .e-accent{font-style:italic; color:var(--accent-ink)}
+.e-sub{color:var(--text2); font-size:15.5px; max-width:50ch; margin:13px auto 30px}
+.e-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left}
+.e-card{
+  padding:15px 16px; border:1px solid var(--border); border-radius:var(--r-card); text-align:left;
+  transition:.18s ease; display:block;
+}
+.e-card:hover{background:var(--surface); border-color:color-mix(in srgb, var(--accent) 38%, var(--border)); box-shadow:var(--shadow); transform:translateY(-2px)}
+.e-ic{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent) 11%, transparent)}
+.e-t{display:block; font-size:14.5px; font-weight:650; margin-top:11px}
+.e-d{display:block; font-size:13px; color:var(--text2); margin-top:2px; line-height:1.5}
+.e-chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px}
+.e-chip{border:1px solid var(--border); border-radius:999px; padding:7px 15px; font-size:13.5px; color:var(--text2); transition:.15s ease}
+.e-chip:hover{color:var(--text); background:var(--surface); border-color:color-mix(in srgb, var(--accent) 40%, var(--border))}
+
+/* ---------------- composer ---------------- */
+.composer-zone{
+  position:absolute; left:0; right:0; bottom:0; z-index:20;
+  background:linear-gradient(to top, var(--bg) 68%, transparent);
+  padding:26px 24px calc(12px + env(safe-area-inset-bottom));
+  pointer-events:none;
+}
+.composer-zone > *{pointer-events:auto}
+.comp-inner{max-width:768px; margin:0 auto}
+.session-pill{display:flex; justify-content:center; margin-bottom:9px}
+.session-pill .sp{
+  display:inline-flex; align-items:center; gap:9px; font-size:13px; font-weight:600; color:var(--accent-ink);
+  background:color-mix(in srgb, var(--accent) 10%, var(--surface)); border:1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius:999px; padding:6px 8px 6px 13px;
+}
+.sp .pulse{width:7px; height:7px; border-radius:50%; background:var(--accent); animation:dot 1.4s ease-in-out infinite}
+.sp button{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; color:var(--text2)}
+.sp button:hover{background:var(--hover); color:var(--text)}
+.composer{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-comp);
+  box-shadow:var(--shadow); padding:7px 8px 8px; transition:border-color .15s ease;
+}
+.composer:focus-within{border-color:color-mix(in srgb, var(--accent) 45%, var(--border))}
+.attach-row{display:flex; gap:6px; flex-wrap:wrap; padding:6px 8px 0}
+.attach-row:empty{display:none}
+.att-chip{display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:600; color:var(--text2); background:var(--hover); border:1px solid var(--border2); border-radius:999px; padding:4px 6px 4px 11px}
+.att-chip button{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; color:var(--text3)}
+.att-chip button:hover{background:var(--hover); color:var(--text)}
+#input{
+  width:100%; background:transparent; border:none; resize:none; color:var(--text);
+  font:16px/1.55 var(--sans); padding:11px 12px 6px; max-height:190px;
+}
+#input:focus{outline:none}
+#input::placeholder{color:var(--text3)}
+.composer-bar{display:flex; align-items:center; gap:5px; padding:5px 6px 2px}
+.c-btn{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--text2); transition:.15s ease}
+.c-btn:hover{background:var(--hover); color:var(--text)}
+.model-pill{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:var(--text2); border:1px solid var(--border); border-radius:999px; padding:5px 11px; margin-left:2px; transition:.15s ease}
+.model-pill:hover{background:var(--hover); color:var(--text)}
+.bar-spacer{flex:1}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent)}100%{box-shadow:0 0 0 11px transparent}}
+.c-btn.listening{color:var(--accent-ink); animation:ring 1.3s ease-out infinite}
+.send{width:36px; height:36px; border-radius:50%; background:var(--accent); color:#FBF6EF; display:grid; place-items:center; transition:.15s ease}
+.send:hover{background:var(--accent-deep)}
+.hidden{display:none !important}
+.disclaimer{text-align:center; font-size:12px; color:var(--text3); margin-top:9px}
+
+/* jump to latest */
+.jump{
+  position:absolute; right:22px; bottom:158px; z-index:19; display:flex; align-items:center; gap:7px;
+  font-size:13px; font-weight:600; color:var(--text2); background:var(--surface); border:1px solid var(--border);
+  border-radius:999px; padding:8px 15px; box-shadow:var(--shadow);
+  opacity:0; translate:0 8px; pointer-events:none; transition:.2s ease;
+}
+.jump.show{opacity:1; translate:0 0; pointer-events:auto}
+.jump:hover{color:var(--text); border-color:color-mix(in srgb, var(--accent) 40%, var(--border))}
+
+/* ---------------- artifacts panel ---------------- */
+.artifact{
+  position:fixed; top:0; right:0; height:100dvh; width:var(--artw); z-index:40;
+  background:var(--bg); border-left:1px solid var(--border);
+  transform:translateX(102%); transition:transform .32s cubic-bezier(.32,.72,.28,1);
+  display:flex; flex-direction:column;
+}
+body.art-open .artifact{transform:translateX(0)}
+body.art-open main{margin-right:var(--artw)}
+.art-head{padding:18px 20px 10px; display:flex; align-items:flex-start; gap:10px}
+.art-kind{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); padding-top:5px}
+.art-title{flex:1; min-width:0; font:600 20px/1.25 var(--serif); letter-spacing:-.01em}
+.art-actions{display:flex; gap:3px}
+.art-tabs{display:flex; gap:20px; padding:0 22px; border-bottom:1px solid var(--border)}
+.art-tab{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:600; color:var(--text2); padding:10px 2px; border-bottom:2px solid transparent; margin-bottom:-1px; transition:.15s ease}
+.art-tab:hover{color:var(--text)}
+.art-tab.on{color:var(--text); border-color:var(--accent)}
+.art-body{flex:1; overflow-y:auto; padding:20px 24px 48px}
+.doc{font-size:15px}
+.doc h2{font-size:26px; margin-top:0}
+.art-code pre{background:var(--code-bg); color:var(--code-t); border:1px solid var(--border); border-radius:14px; padding:18px 20px; font:12.5px/1.7 var(--mono); white-space:pre-wrap}
+
+/* ---------------- popovers / modal / toast ---------------- */
+.pop{
+  position:fixed; z-index:80; min-width:225px; background:var(--surface); border:1px solid var(--border);
+  border-radius:14px; box-shadow:var(--shadow-lg); padding:6px; display:none;
+}
+.pop.show{display:block}
+.pop-it{display:flex; align-items:center; gap:11px; width:100%; text-align:left; padding:9px 11px; border-radius:9px; font-size:13.5px; font-weight:500; transition:.12s ease; color:var(--text)}
+.pop-it:hover{background:var(--hover)}
+.pop-it > .ic{color:var(--text3)}
+.pop-l{flex:1; min-width:0}
+.pop-sub{display:block; font-size:12px; font-weight:400; color:var(--text3); margin-top:1px}
+.pop-check{color:var(--accent-ink)}
+.pop-it.danger, .pop-it.danger > .ic{color:var(--danger)}
+.modal{position:fixed; inset:0; z-index:90; display:grid; place-items:center; background:rgba(22,19,14,.45); opacity:0; pointer-events:none; transition:.2s ease}
+.modal.show{opacity:1; pointer-events:auto}
+.modal-card{width:min(400px, calc(100vw - 32px)); background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; box-shadow:var(--shadow-lg); transform:translateY(8px); transition:.2s ease}
+.modal.show .modal-card{transform:none}
+.modal-card h3{font:600 19px var(--serif); margin-bottom:8px}
+.modal-card p{font-size:14px; color:var(--text2); line-height:1.6}
+.modal-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:20px}
+.btn-ghost{padding:8px 16px; border-radius:10px; font-size:14px; font-weight:600; color:var(--text2)}
+.btn-ghost:hover{background:var(--hover); color:var(--text)}
+.btn-danger{padding:8px 18px; border-radius:10px; font-size:14px; font-weight:600; color:#FBF6EF; background:var(--danger)}
+.btn-danger:hover{filter:brightness(.94)}
+.toast{
+  position:fixed; left:50%; bottom:132px; translate:-50% 10px; z-index:95;
+  background:var(--text); color:var(--bg); font-size:13px; font-weight:600;
+  padding:9px 18px; border-radius:999px; box-shadow:var(--shadow-lg);
+  opacity:0; pointer-events:none; transition:.22s ease;
+}
+.toast.show{opacity:1; translate:-50% 0}
+
+/* ---------------- responsive ---------------- */
+@media (max-width:768px){
+  .sidebar{position:fixed; left:0; top:0; bottom:0; width:300px; transform:translateX(-103%); box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:translateX(0)}
+  #app.rail .sidebar{width:300px; padding:14px 12px 12px}
+  #app.rail .sb-brand .word, #app.rail .sb-new, #app.rail .sb-search, #app.rail .sb-scroll, #app.rail .sb-bottom{display:flex}
+  #app.rail .sb-new{display:flex}
+  #app.rail .sb-rail{display:none}
+  .sb-x{display:grid; margin-left:auto}
+  .sb-new kbd{display:none}
+  .chatcol{padding:20px 16px 190px}
+  .msg.user{max-width:85%}
+  .u-edit{display:none}
+  .msg .actions{opacity:1}
+  .e-grid{display:flex; overflow-x:auto; gap:10px; text-align:left; padding-bottom:8px; margin:0 -16px; padding-left:16px; padding-right:16px; scroll-snap-type:x mandatory}
+  .e-card{min-width:216px; scroll-snap-align:start}
+  .composer-zone{padding-left:12px; padding-right:12px}
+  .artifact{width:100%; max-width:100%}
+  body.art-open main{margin-right:0}
+  .tb-center{font-size:13px}
+  .model-pill span{display:none}
+  .model-pill{padding:5px 8px}
+}
+/* ---------------- live video & voice calls ---------------- */
+.e-live-wrap{margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
+.e-live-btn{
+  display:inline-flex; align-items:center; gap:12px; padding:12px 18px 12px 14px;
+  border-radius:16px; border:1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  background:color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color:var(--text); box-shadow:var(--shadow); transition:.18s ease; text-align:left; min-height:62px;
+}
+.e-live-btn:hover{
+  background:color-mix(in srgb, var(--accent) 16%, var(--surface));
+  border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow-lg);
+}
+.e-live-btn.voice-home{
+  border-color:var(--border);
+  background:var(--surface);
+}
+.e-live-btn.voice-home:hover{
+  background:color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-color:color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.e-live-ic{
+  width:38px; height:38px; border-radius:12px; background:var(--accent); color:#FBF6EF;
+  display:grid; place-items:center; flex:none;
+}
+.e-live-btn.voice-home .e-live-ic{
+  background:color-mix(in srgb, var(--accent) 15%, var(--bg));
+  color:var(--accent-ink);
+  border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+.e-live-meta{display:flex; flex-direction:column; line-height:1.25}
+.e-live-title{font-size:15px; font-weight:650; color:var(--text); white-space:nowrap}
+.e-live-sub{font-size:12.5px; color:var(--accent-ink); font-weight:600; margin-top:2px}
+.e-live-btn.voice-home .e-live-sub{color:var(--text2); font-weight:500}
+
+.live-overlay{
+  position:fixed; inset:0; z-index:85; background:var(--bg); color:var(--text);
+  display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity .22s ease;
+}
+.live-overlay.show{opacity:1; pointer-events:auto}
+.live-head{
+  height:60px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:0 20px; border-bottom:1px solid var(--border); background:var(--surface);
+}
+.live-brand{display:flex; align-items:center; gap:10px; min-width:0}
+.live-brand-t{font:600 18px var(--serif); letter-spacing:-.01em; white-space:nowrap}
+.live-badge{
+  display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:650;
+  padding:5px 12px; border-radius:999px; border:1px solid var(--border); background:var(--bg); color:var(--text2);
+}
+.live-dot{width:8px; height:8px; border-radius:50%; background:var(--text3)}
+.live-badge[data-state="listening"] .live-dot{background:#2E8B57; animation:dot 1.4s ease-in-out infinite}
+.live-badge[data-state="speaking"] .live-dot{background:var(--accent); animation:dot .9s ease-in-out infinite}
+.live-badge[data-state="speaking"]{border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); color:var(--accent-ink)}
+.live-badge[data-state="error"]{border-color:color-mix(in srgb, var(--danger) 45%, var(--border)); color:var(--danger)}
+.live-badge[data-state="error"] .live-dot{background:var(--danger)}
+.live-badge[data-state="muted"] .live-dot{background:#B8860B}
+
+.live-body{
+  flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(300px, .85fr);
+  gap:16px; padding:16px 20px; max-width:1320px; width:100%; margin:0 auto;
+}
+.live-stage{
+  position:relative; border-radius:20px; overflow:hidden; background:#151412;
+  border:1px solid var(--border); display:flex; align-items:center; justify-content:center; min-height:260px;
+}
+.live-stage video{width:100%; height:100%; object-fit:cover; display:block}
+.live-cam-off{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  background:#1C1B18; color:#D8D2C7; font-size:14px; font-weight:600; text-align:center; padding:24px;
+}
+.live-safety-note{
+  position:absolute; left:14px; bottom:14px; right:14px; pointer-events:none;
+  background:rgba(22,19,14,.72); color:#F5F2EA; font-size:12px; line-height:1.45;
+  padding:8px 12px; border-radius:10px; backdrop-filter:blur(6px);
+}
+.live-side{
+  display:flex; flex-direction:column; min-height:0; border:1px solid var(--border);
+  border-radius:20px; background:var(--surface); overflow:hidden;
+}
+.live-side-h{
+  padding:12px 16px; border-bottom:1px solid var(--border2); font-size:12px; font-weight:700;
+  letter-spacing:.07em; text-transform:uppercase; color:var(--text3); display:flex; justify-content:space-between; align-items:center;
+}
+.live-err{
+  margin:12px 14px 0; padding:11px 13px; border-radius:12px; font-size:13px; line-height:1.5;
+  background:color-mix(in srgb, var(--danger) 11%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--danger) 40%, var(--border)); color:var(--danger);
+  word-break:break-word;
+}
+.live-transcript{
+  flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:12px;
+}
+.live-t-empty{margin:auto; text-align:center; color:var(--text3); font-size:14px; line-height:1.6; max-width:30ch}
+.live-turn{display:flex; flex-direction:column; gap:3px}
+.live-turn-who{font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--text3)}
+.live-turn.ai .live-turn-who{color:var(--accent-ink)}
+.live-turn-txt{
+  font-size:14.5px; line-height:1.55; padding:9px 13px; border-radius:14px;
+  background:var(--bg); border:1px solid var(--border2); white-space:pre-wrap; word-break:break-word;
+}
+.live-turn.user .live-turn-txt{background:var(--bubble)}
+
+.live-controls{
+  flex:none; display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border); background:var(--surface);
+}
+.live-ctrl{
+  display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:999px;
+  border:1px solid var(--border); background:var(--bg); color:var(--text);
+  font-size:14px; font-weight:600; transition:.15s ease; min-height:44px; white-space:nowrap;
+}
+.live-ctrl:hover{background:var(--hover); border-color:color-mix(in srgb, var(--accent) 40%, var(--border))}
+.live-ctrl.off{background:color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color:var(--accent); color:var(--accent-ink)}
+.live-ctrl.end{background:var(--danger); border-color:var(--danger); color:#FBF6EF}
+.live-ctrl.end:hover{filter:brightness(.94)}
+
+/* ---------------- dedicated voice call special UI ---------------- */
+.vc-overlay{
+  position:fixed; inset:0; z-index:86; background:var(--bg); color:var(--text);
+  display:flex; flex-direction:column; opacity:0; pointer-events:none; transition:opacity .22s ease;
+}
+.vc-overlay.show{opacity:1; pointer-events:auto}
+.vc-head{
+  height:62px; flex:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:0 22px; border-bottom:1px solid var(--border); background:var(--surface);
+}
+.vc-brand{display:flex; align-items:center; gap:10px; min-width:0}
+.vc-brand-t{font:600 18px var(--serif); letter-spacing:-.01em; white-space:nowrap}
+.vc-brand-sep{color:var(--text3); font-size:14px}
+.vc-brand-sub{font-size:13.5px; color:var(--text2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vc-head-meta{display:flex; align-items:center; gap:16px; flex:none}
+.vc-timer{font:600 13.5px var(--mono); font-variant-numeric:tabular-nums; color:var(--text2); letter-spacing:.03em}
+.vc-state-readout{
+  display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--text2); white-space:nowrap;
+}
+.vc-state-dot{width:8px; height:8px; border-radius:50%; background:var(--text3); flex:none}
+.vc-state-readout[data-state="listening"] .vc-state-dot{background:#2E8B57; animation:dot 1.4s ease-in-out infinite}
+.vc-state-readout[data-state="listening"]{color:#2E8B57}
+:root[data-theme="dark"] .vc-state-readout[data-state="listening"]{color:#66C28E}
+.vc-state-readout[data-state="speaking"] .vc-state-dot{background:var(--accent); animation:dot .85s ease-in-out infinite}
+.vc-state-readout[data-state="speaking"]{color:var(--accent-ink)}
+.vc-state-readout[data-state="muted"] .vc-state-dot{background:#B8860B}
+.vc-state-readout[data-state="muted"]{color:#B8860B}
+.vc-state-readout[data-state="error"] .vc-state-dot{background:var(--danger)}
+.vc-state-readout[data-state="error"]{color:var(--danger)}
+
+.vc-body{
+  flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1.18fr) minmax(330px, .92fr);
+  gap:18px; padding:18px 22px; max-width:1320px; width:100%; margin:0 auto;
+}
+.vc-stage{
+  position:relative; border-radius:22px; border:1px solid var(--border);
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 9%, var(--surface)) 0%, var(--surface) 64%);
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  padding:24px 24px 18px; overflow:hidden; min-height:300px;
+}
+.vc-stage[data-state="speaking"]{
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 16%, var(--surface)) 0%, var(--surface) 66%);
+}
+.vc-stage[data-state="listening"]{
+  background:radial-gradient(circle at 50% 42%, color-mix(in srgb, #2E8B57 10%, var(--surface)) 0%, var(--surface) 66%);
+}
+.vc-stage-top{width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12.5px; color:var(--text3)}
+.vc-stage-mode{font-weight:600; color:var(--text2)}
+.vc-center{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:18px; width:100%; max-width:460px; padding:8px 0;
+}
+.vc-orb-wrap{
+  position:relative; width:212px; height:212px; display:grid; place-items:center; flex:none;
+}
+.vc-wave-canvas{
+  position:absolute; inset:0; width:212px; height:212px; pointer-events:none;
+}
+.vc-orb-ring{
+  position:absolute; border-radius:50%; border:1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  pointer-events:none; transition:transform .24s cubic-bezier(0.16, 1, 0.3, 1), border-color .24s ease;
+}
+.vc-orb-ring.r1{width:128px; height:128px}
+.vc-orb-ring.r2{width:168px; height:168px; border-color:color-mix(in srgb, var(--accent) 13%, var(--border))}
+.vc-stage[data-state="speaking"] .vc-orb-ring.r1{border-color:color-mix(in srgb, var(--accent) 55%, transparent); transform:scale(1.06)}
+.vc-stage[data-state="speaking"] .vc-orb-ring.r2{border-color:color-mix(in srgb, var(--accent) 30%, transparent); transform:scale(1.04)}
+.vc-stage[data-state="listening"] .vc-orb-ring.r1{border-color:color-mix(in srgb, #2E8B57 42%, transparent)}
+.vc-orb-core{
+  position:relative; z-index:2; width:88px; height:88px; border-radius:50%;
+  background:var(--bg); border:1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center;
+  transition:transform .2s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s ease;
+}
+.vc-stage[data-state="speaking"] .vc-orb-core{
+  border-color:var(--accent); transform:scale(1.04);
+}
+.vc-headline{
+  font:600 clamp(22px, 2.4vw, 28px)/1.2 var(--serif); letter-spacing:-.015em; color:var(--text);
+  text-wrap:balance;
+}
+.vc-subline{
+  font-size:14.5px; line-height:1.5; color:var(--text2); max-width:38ch;
+}
+.vc-prompts{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:4px;
+}
+.vc-prompt-btn{
+  padding:8px 14px; min-height:40px; border-radius:12px;
+  border:1px solid var(--border); background:var(--bg); color:var(--text);
+  font-size:13px; font-weight:500; transition:.15s ease; white-space:nowrap;
+}
+.vc-prompt-btn:hover{
+  border-color:color-mix(in srgb, var(--accent) 50%, var(--border));
+  background:color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.vc-cam-pip{
+  position:absolute; right:16px; top:16px; width:152px; aspect-ratio:4/3;
+  border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#151412;
+  box-shadow:var(--shadow-lg); z-index:4;
+}
+.vc-cam-pip video{width:100%; height:100%; object-fit:cover; display:block}
+.vc-safety{
+  width:100%; text-align:center; font-size:12px; line-height:1.45; color:var(--text3);
+  padding-top:10px; border-top:1px solid var(--border2);
+}
+
+.vc-side{
+  display:flex; flex-direction:column; min-height:0; border:1px solid var(--border);
+  border-radius:22px; background:var(--surface); overflow:hidden;
+}
+.vc-side-h{
+  padding:13px 16px; border-bottom:1px solid var(--border2); display:flex; justify-content:space-between; align-items:center; gap:10px;
+}
+.vc-side-title{font-size:13px; font-weight:650; color:var(--text)}
+.vc-model-tag{font-size:12px; color:var(--text3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.vc-err{
+  margin:12px 14px 0; padding:11px 13px; border-radius:12px; font-size:13px; line-height:1.5;
+  background:color-mix(in srgb, var(--danger) 10%, var(--surface));
+  border:1px solid color-mix(in srgb, var(--danger) 38%, var(--border)); color:var(--danger);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; word-break:break-word;
+}
+.vc-err-retry{
+  padding:6px 12px; min-height:36px; border-radius:9px; font-size:12.5px; font-weight:600;
+  border:1px solid color-mix(in srgb, var(--danger) 45%, var(--border)); background:var(--surface); color:var(--danger);
+  white-space:nowrap;
+}
+.vc-err-retry:hover{background:color-mix(in srgb, var(--danger) 8%, var(--surface))}
+.vc-transcript{
+  flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:12px;
+}
+.vc-text-form{
+  flex:none; display:flex; align-items:center; gap:8px; padding:12px 14px;
+  border-top:1px solid var(--border2); background:var(--bg);
+}
+.vc-text-input{
+  flex:1; min-width:0; min-height:44px; padding:10px 13px; border-radius:12px;
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  font:14px/1.35 var(--sans); outline:none;
+}
+.vc-text-input:focus{border-color:var(--accent)}
+.vc-text-send{
+  min-width:44px; min-height:44px; padding:0 14px; border-radius:12px;
+  background:var(--accent); color:#FBF6EF; font-size:13.5px; font-weight:600;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap;
+}
+.vc-text-send:hover{background:var(--accent-deep)}
+.vc-text-send:disabled{opacity:.45; cursor:not-allowed}
+
+.vc-controls{
+  flex:none; display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+  padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border); background:var(--surface);
+}
+.vc-ctrl{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:999px;
+  border:1px solid var(--border); background:var(--bg); color:var(--text);
+  font-size:14px; font-weight:600; transition:.15s ease; min-height:46px; white-space:nowrap;
+}
+.vc-ctrl:hover{background:var(--hover); border-color:color-mix(in srgb, var(--accent) 42%, var(--border))}
+.vc-ctrl.off{background:color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color:var(--accent); color:var(--accent-ink)}
+.vc-ctrl.on{background:color-mix(in srgb, var(--accent) 14%, var(--surface)); border-color:var(--accent); color:var(--accent-ink)}
+.vc-ctrl.end{background:var(--danger); border-color:var(--danger); color:#FBF6EF; padding:11px 24px}
+.vc-ctrl.end:hover{filter:brightness(.94)}
+
+@media (max-width:860px){
+  .live-body{grid-template-columns:1fr; grid-template-rows:minmax(220px, 46vh) 1fr; padding:12px; gap:12px}
+  .live-ctrl{padding:10px 14px; font-size:13.5px}
+  .vc-head{padding:0 14px}
+  .vc-brand-sep,.vc-brand-sub{display:none}
+  .vc-body{grid-template-columns:1fr; grid-template-rows:auto minmax(220px, 1fr); padding:12px; gap:12px}
+  .vc-stage{min-height:220px; padding:16px}
+  .vc-orb-wrap{width:152px; height:152px}
+  .vc-wave-canvas{width:152px; height:152px}
+  .vc-orb-ring.r1{width:98px; height:98px}
+  .vc-orb-ring.r2{width:130px; height:130px}
+  .vc-orb-core{width:70px; height:70px}
+  .vc-prompts{display:none}
+  .vc-cam-pip{width:108px; right:10px; top:10px}
+  .vc-ctrl{padding:10px 15px; font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <aside class="sidebar" id="sidebar" aria-label="Chat history">
+    <div class="sb-brand">
+      <span id="brandMark"></span><span class="word">Foodlens</span>
+      <button class="sb-x tb-btn" id="btnCloseSb" aria-label="Close sidebar"></button>
+    </div>
+    <button class="sb-new" id="btnNew"><span id="penIc"></span><span>New chat</span><kbd>⌘⇧O</kbd></button>
+    <div class="sb-search">
+      <span id="searchIc"></span>
+      <input id="sbSearch" placeholder="Search chats" aria-label="Search chats">
+    </div>
+    <nav class="sb-scroll" id="sbScroll"></nav>
+    <div class="sb-rail" id="sbRail"></div>
+    <div class="sb-bottom">
+      <button class="sb-row" id="btnSettings"><span id="gearIc"></span><span class="t">Settings</span></button>
+      <div class="sb-profile">
+        <span class="avatar">A</span>
+        <div><b>Ava</b><span>Home kitchen</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+
+  <main>
+    <header class="topbar">
+      <button class="tb-btn" id="btnSidebar" title="Toggle sidebar" aria-label="Toggle sidebar"></button>
+      <div class="tb-center" id="tbTitle">Foodlens</div>
+      <div class="tb-right">
+        <button class="tb-btn" id="btnTheme" title="Toggle theme" aria-label="Toggle theme"></button>
+        <button class="tb-btn" id="btnShare" title="Share chat" aria-label="Share chat"></button>
+        <span class="avatar tb-avatar" title="Ava — home kitchen">A</span>
+      </div>
+    </header>
+
+    <div class="scroller" id="scroller">
+      <div class="chatcol" id="chatcol"></div>
+    </div>
+    <button class="jump" id="jumpBtn"><span id="downIc"></span>Latest</button>
+
+    <div class="composer-zone">
+      <div class="comp-inner">
+        <div class="session-pill hidden" id="sessionPill">
+          <span class="sp"><span class="pulse"></span><span id="spLabel"></span><button id="spEnd" aria-label="End session"></button></span>
+        </div>
+        <div class="composer" id="composer">
+          <div class="attach-row" id="attachRow"></div>
+          <textarea id="input" rows="1" placeholder="Ask anything about food" aria-label="Message Foodlens"></textarea>
+          <div class="composer-bar">
+            <button class="c-btn" id="btnAttach" title="Attach" aria-label="Attach"></button>
+            <button class="model-pill" id="btnModel"><span id="modelName">Sense</span><span id="chevIc"></span></button>
+            <div class="bar-spacer"></div>
+            <button class="c-btn" id="btnVoiceCall" title="Voice call: Cook with me live" aria-label="Cook with me live voice call"></button>
+            <button class="c-btn" id="btnVideoCall" title="Video call: Cook with me live" aria-label="Cook with me live video call"></button>
+            <button class="c-btn" id="btnMic" title="Voice input" aria-label="Voice input"></button>
+            <button class="send" id="btnSend" title="Send" aria-label="Send"></button>
+            <button class="send hidden" id="btnStop" title="Stop generating" aria-label="Stop generating"></button>
+          </div>
+        </div>
+        <p class="disclaimer">Foodlens can make mistakes. For medical diets, check with a professional.</p>
+      </div>
+    </div>
+  </main>
+
+  <aside class="artifact" id="artifact" aria-label="Artifact preview">
+    <div class="art-head">
+      <span class="art-kind" id="artKind">Recipe</span>
+      <span class="art-title" id="artTitle"></span>
+      <div class="art-actions">
+        <button class="tb-btn" id="artCopy" title="Copy source" aria-label="Copy"></button>
+        <button class="tb-btn" id="artClose" title="Close" aria-label="Close artifact"></button>
+      </div>
+    </div>
+    <div class="art-tabs">
+      <button class="art-tab on" data-tab="preview" id="tabPrev"></button>
+      <button class="art-tab" data-tab="code" id="tabCode"></button>
+    </div>
+    <div class="art-body">
+      <div id="artPreview" class="md doc"></div>
+      <div id="artCode" class="art-code hidden"><pre><code id="artCodeEl"></code></pre></div>
+    </div>
+  </aside>
+</div>
+
+<div class="pop" id="pop"></div>
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3 id="mTitle"></h3><p id="mBody"></p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="mCancel">Cancel</button>
+      <button class="btn-danger" id="mOk">Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<section class="live-overlay" id="liveCallOverlay" aria-label="Cook with me live video call" aria-hidden="true">
+  <header class="live-head">
+    <div class="live-brand">
+      <span id="liveBrandMark"></span>
+      <span class="live-brand-t">Cook with me live</span>
+    </div>
+    <div class="live-badge" id="liveStatusBadge" data-state="connecting">
+      <span class="live-dot"></span>
+      <span id="liveStatusText">Connecting…</span>
+    </div>
+  </header>
+  <div class="live-body">
+    <div class="live-stage">
+      <video id="liveVideo" autoplay playsinline muted></video>
+      <div class="live-cam-off hidden" id="liveCamOff">
+        <span id="liveCamOffIc"></span>
+        <span id="liveCamOffLabel">Camera is off</span>
+      </div>
+      <div class="live-safety-note">Food-only live kitchen guide · Wild or unlabelled plants are never confirmed safe to eat from video alone — verify with a local expert.</div>
+    </div>
+    <div class="live-side">
+      <div class="live-side-h">
+        <span>Live transcript</span>
+        <span id="liveModelTag"></span>
+      </div>
+      <div class="live-err hidden" id="liveErrorBox" role="alert"></div>
+      <div class="live-transcript" id="liveTranscript">
+        <div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Foodlens will guide you by voice.</div>
+      </div>
+    </div>
+  </div>
+  <footer class="live-controls">
+    <button class="live-ctrl" id="liveMuteBtn" type="button" aria-label="Mute microphone"><span id="liveMuteIc"></span><span id="liveMuteLbl">Mute</span></button>
+    <button class="live-ctrl" id="liveCamBtn" type="button" aria-label="Turn camera off"><span id="liveCamIc"></span><span id="liveCamLbl">Camera off</span></button>
+    <button class="live-ctrl end" id="liveEndBtn" type="button" aria-label="End call"><span id="liveEndIc"></span><span>End call</span></button>
+  </footer>
+</section>
+
+<section class="vc-overlay" id="voiceCallOverlay" aria-label="Cook with me live voice call" aria-hidden="true">
+  <header class="vc-head">
+    <div class="vc-brand">
+      <span id="vcBrandMark"></span>
+      <span class="vc-brand-t">Voice call</span>
+      <span class="vc-brand-sep" aria-hidden="true">·</span>
+      <span class="vc-brand-sub">Cook with me live</span>
+    </div>
+    <div class="vc-head-meta">
+      <span class="vc-timer" id="vcTimer">00:00</span>
+      <span class="vc-state-readout" id="vcStatusBadge" data-state="connecting">
+        <span class="vc-state-dot" aria-hidden="true"></span>
+        <span id="vcStatusText">Connecting…</span>
+      </span>
+    </div>
+  </header>
+  <div class="vc-body">
+    <div class="vc-stage" id="vcStage" data-state="connecting">
+      <div class="vc-stage-top">
+        <span class="vc-stage-mode">Hands-free audio kitchen guide</span>
+        <span id="vcAudioModeLabel">Microphone audio</span>
+      </div>
+      <div class="vc-cam-pip hidden" id="vcCamPip">
+        <video id="vcVideo" autoplay playsinline muted></video>
+      </div>
+      <div class="vc-center">
+        <div class="vc-orb-wrap">
+          <canvas class="vc-wave-canvas" id="vcWaveCanvas" width="424" height="424" aria-hidden="true"></canvas>
+          <span class="vc-orb-ring r2" aria-hidden="true"></span>
+          <span class="vc-orb-ring r1" aria-hidden="true"></span>
+          <div class="vc-orb-core" id="vcOrbCore">
+            <span id="vcOrbMark"></span>
+          </div>
+        </div>
+        <div>
+          <h2 class="vc-headline" id="vcHeadline">Connecting your voice call…</h2>
+          <p class="vc-subline" id="vcSubline">No camera needed — talk naturally and Foodlens guides you step by step.</p>
+        </div>
+        <div class="vc-prompts" id="vcPrompts">
+          <button class="vc-prompt-btn" type="button" data-vc-prompt="Let's cook step by step. Guide me from step 1.">Start step-by-step</button>
+          <button class="vc-prompt-btn" type="button" data-vc-prompt="I have onions, garlic, tomatoes, and chicken. What can I cook right now?">Cook from ingredients</button>
+          <button class="vc-prompt-btn" type="button" data-vc-prompt="How do I know when my rice or chicken is cooked properly without drying out?">Doneness tips</button>
+        </div>
+      </div>
+      <div class="vc-safety">Food-only voice coaching · Wild or unlabelled plants are never confirmed safe to eat without a local expert.</div>
+    </div>
+    <div class="vc-side">
+      <div class="vc-side-h">
+        <span class="vc-side-title">Live transcript</span>
+        <span class="vc-model-tag" id="vcModelTag"></span>
+      </div>
+      <div class="vc-err hidden" id="vcErrorBox" role="alert">
+        <span id="vcErrorMsg"></span>
+        <button class="vc-err-retry" id="vcRetryBtn" type="button">Retry mic</button>
+      </div>
+      <div class="live-transcript vc-transcript" id="vcTranscript">
+        <div class="live-t-empty">Speak into your microphone or type a message below — Foodlens replies by voice in real time.</div>
+      </div>
+      <form class="vc-text-form" id="vcTextForm">
+        <input class="vc-text-input" id="vcTextInput" type="text" maxlength="500" placeholder="Type a cooking question or step…" aria-label="Send a text message in voice call" autocomplete="off">
+        <button class="vc-text-send" id="vcTextSend" type="submit" aria-label="Send message"><span id="vcSendIc"></span><span>Send</span></button>
+      </form>
+    </div>
+  </div>
+  <footer class="vc-controls">
+    <button class="vc-ctrl" id="vcMuteBtn" type="button" aria-label="Mute microphone"><span id="vcMuteIc"></span><span id="vcMuteLbl">Mute</span></button>
+    <button class="vc-ctrl" id="vcCamBtn" type="button" aria-label="Share camera optionally"><span id="vcCamIc"></span><span id="vcCamLbl">Show camera</span></button>
+    <button class="vc-ctrl end" id="vcEndBtn" type="button" aria-label="End voice call"><span id="vcEndIc"></span><span>End call</span></button>
+  </footer>
+</section>
+
+<script>
+'use strict';
+/* ================= helpers & icons ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+
+const ICONS = {
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  stop:'<rect x="7.5" y="7.5" width="9" height="9" rx="1.5" fill="currentColor" stroke="none"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  tup:'<path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+  tdown:'<path d="M17 14V3"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>',
+  regen:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+  share:'<path d="M12 14V4M8 7l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  panel:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 3v18"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
+  chev:'<path d="m6 9 6 6 6-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  dots:'<circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>',
+  gear:'<path d="M3 6h8M15 6h6M3 12h12M20 12h1M3 18h4M11 18h10"/><circle cx="13.5" cy="6" r="1.8"/><circle cx="17.5" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/>',
+  trash:'<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+  hat:'<path d="M6 13.87A4 4 0 0 1 7.41 6.13a5.5 5.5 0 0 1 10.68 1.26A4 4 0 0 1 18 13.87V21H6Z"/><path d="M6 17h12"/>',
+  heart:'<path d="M19.4 13.5c1.3-1.3 2-2.9 2-4.5a5.4 5.4 0 0 0-9.4-3.7A5.4 5.4 0 0 0 2.6 9c0 1.6.7 3.2 2 4.5l7.4 7.4Z"/><path d="M7 12h2.2l1.3-2.6 2 5.2 1.3-2.6H17"/>',
+  chart:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-5M13 17V7M18 17v-8"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+  code:'<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+  flame:'<path d="M12 2.5c.7 3.2-1 4.9-2.6 6.5C7.8 10.6 7 12.1 7 14a5 5 0 0 0 10 0c0-1.5-.6-2.9-1.7-4.1-.1 1-.5 1.8-1.2 2.3.4-2.7-.4-6.5-2.1-9.7Z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>',
+  book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  video:'<rect x="2.5" y="6" width="13.5" height="12" rx="2.5"/><path d="m16 10 5.5-3v10L16 14Z"/>',
+  videoOff:'<path d="M10.5 6H13.5A2.5 2.5 0 0 1 16 8.5v2l5.5-3v10l-3.7-2"/><path d="M16 15.5a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 15.5v-7A2.5 2.5 0 0 1 5 6h1"/><path d="m2 2 20 20"/>',
+  micOff:'<path d="M15 9.3V6a3 3 0 0 0-5.6-1.5"/><path d="M9 9v2a3 3 0 0 0 5.1 2.1"/><path d="M18.8 12.6A7 7 0 0 1 5 11"/><path d="M12 18v3"/><path d="m2 2 20 20"/>',
+  waveform:'<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'
+};
+const icon = (n, s=20) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const MARK = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="var(--accent)"/><path d="M8 16c0-4.4 3.2-7.6 7.6-7.6 0 4.4-3.2 7.6-7.6 7.6Z" fill="#FDFCF7" fill-opacity=".93"/></svg>`;
+
+/* ================= state & persistence ================= */
+const KEY = 'foodlens.v1';
+const DAY = 86400000;
+let store, streaming = false, streamTimer = null, abortFlag = false, stick = true;
+let pendAtts = [], listening = false, micT = null, fallbackIdx = 0, artCur = null;
+const cook = { active:false, step:0 };
+const isMobile = () => matchMedia('(max-width:768px)').matches;
+
+function seed(){
+  const now = Date.now();
+  return {
+    theme:'light', rail:false, model:'Sense', activeId:null,
+    chats:[
+      { id:uid(), title:'Is instant ramen healthy?', at:now, msgs:[
+        { r:'u', t:'Is instant ramen healthy?' },
+        { r:'a', t:'**Short answer: 4/10 as it comes — 7/10 with two fixes.**\n\nThe killer is sodium: one pack carries ~1,760 mg, roughly 73% of a full day. The noodles are refined starch with almost no fiber to slow them down.\n\nQuick rescue:\n1. Use **half the seasoning packet**\n2. Drop in an **egg** and a fist of greens in the last minute\n\nWant the full score breakdown?' }
+      ]},
+      { id:uid(), title:'High-protein snacks after the gym', at:now-DAY, msgs:[
+        { r:'u', t:'High-protein snacks after the gym' },
+        { r:'a', t:'Aim for **25–40 g protein** within a couple of hours of training:\n\n- **Greek yogurt + honey + walnuts** — 20 g, zero cooking\n- **Two hard-boiled eggs on rye** — 18 g, prep-ahead friendly\n- **Cottage cheese + everything seasoning** — 24 g per cup\n- **Whey or soy shake + banana** — 30 g, fastest option\n\nWant me to build these into a weekly plan?' }
+      ]},
+      { id:uid(), title:'Banana bread without eggs?', at:now-5*DAY, msgs:[
+        { r:'u', t:'Banana bread without eggs?' },
+        { r:'a', t:'Easily — bananas do most of the binding work anyway.\n\n**Swap per egg:** 1 tbsp ground flaxseed + 3 tbsp water, rested 10 minutes. Or half a mashed extra banana if the batter already looks loose.\n\nBake at **175°C / 350°F**, 55–60 minutes, and pull it as soon as a skewper comes out with damp crumbs — egg-free loaves go dry fast.' }
+      ]}
+    ]
+  };
+}
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return seed();
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+}
+store = load();
+document.documentElement.dataset.theme = store.theme;
+if(store.rail) $('#app').classList.add('rail');
+
+/* ================= knowledge base (mock brain) ================= */
+const RECIPE_MD = `## Lemon-garlic chicken thighs over herbed rice
+
+A one-pan dinner that reads fancy but behaves weeknight — bright, garlicky, and on the table in about 40 minutes.
+
+**Serves** 2 · **Time** 40 min · **Difficulty** Easy
+
+### Ingredients
+| Item | Amount | Note |
+|---|---|---|
+| Chicken thighs, bone-in | 4 | skin on |
+| Lemons | 2 | 1 zested, 1 in wedges |
+| Garlic | 5 cloves | smashed |
+| Long-grain rice | 200 g | rinsed |
+| Chicken stock | 400 ml | warm |
+| Butter | 30 g | cold |
+| Parsley & dill | a handful | chopped |
+
+### Method
+1. **Sear** — Pat the thighs dry, season generously. Skin-side down in a *cold* pan, then medium heat for 8–10 minutes until deeply golden. Flip for 2 minutes, then set aside.
+2. **Build** — Garlic and lemon zest into the renderings, 60 seconds. Add the rice and toast it for 2 minutes.
+3. **Simmer** — Warm stock in, scrape up the fond, nestle the thighs on top. Lid on, lowest heat, 18 minutes. No peeking.
+4. **Finish** — Rest 5 minutes off the heat. Stir cold butter and herbs through the rice, shower everything with lemon.
+
+### Chef's notes
+- The cold-pan start renders fat gradually — no splatter, crisper skin.
+- If your lid isn't tight, cover with foil first.
+- Swap rice for orzo: same method, 12-minute simmer, plus 100 ml stock.`;
+
+const HEALTH_MD = `## Health check: instant ramen (1 pack, prepared)
+
+**Verdict: 4/10** — fine occasionally, rough as a habit.
+
+| Metric | Amount | Read |
+|---|---|---|
+| Calories | ~380 kcal | reasonable |
+| Sodium | ~1,760 mg | 73% of your day |
+| Saturated fat | ~7 g | high |
+| Fiber | ~2 g | very low |
+| Protein | ~10 g | thin |
+
+### What drags it down
+- **Sodium** is the headline problem — one pack is most of your daily budget.
+- **Refined noodles** spike blood sugar fast, with almost no fiber to slow it.
+- **Near-zero micronutrients** — no real vegetables anywhere in the bowl.
+
+### The 10-minute rescue
+1. Use **half the seasoning packet**; add garlic, chili and a splash of rice vinegar instead.
+2. Drop in an **egg** during the last minute — protein jumps to 18 g.
+3. **A fist of greens** — spinach, bok choy or frozen peas go straight into the pot.
+4. Finish with **scallions and sesame** for flavor that costs no sodium.
+
+With those four moves it becomes a **7/10** — a legitimately decent meal.`;
+
+const NUTRITION_MD = `## Nutrition breakdown: 2 eggs, sourdough toast, ½ avocado
+
+**Totals: ~455 kcal** — a genuinely solid breakfast.
+
+| Nutrient | Amount | % daily |
+|---|---|---|
+| Protein | 21 g | 42% |
+| Carbohydrates | 34 g | 13% |
+| — of which fiber | 9 g | 32% |
+| Fat | 27 g | 41% |
+| — saturated | 6 g | 30% |
+| Sodium | 480 mg | 20% |
+
+### Micronutrient standouts
+- **Choline** (eggs) — ~70% of daily intake; brain and liver function.
+- **Folate & potassium** (avocado) — ~40% and 21%.
+- **B12 & selenium** (eggs) — roughly 30% each.
+- **Vitamin E** (avocado) — ~25%.
+
+### Honest read
+- Excellent **satiety profile** — fiber, fat and protein will hold you 4–5 hours.
+- Watch the **saturated fat** if this is your daily order; skip butter on the toast.
+- **Who it suits:** most adults, teens, endurance training days. Softer for **toddlers** — cut the toast in strips, go light on salt.
+
+Ask me to scale this for your weight, age or goals.`;
+
+const AGE_MD = `## Food fit by age: the short version
+
+Nutrition needs shift more with age than most people realize. Quick map:
+
+| Age | Priorities | Watch out for |
+|---|---|---|
+| 6–12 months | Iron, texture exposure | Honey, whole nuts, added salt |
+| 1–3 years | Fat for brain growth, whole milk | Choking hazards, sugar drift |
+| 4–12 years | Routine, calcium, play-fueled appetite | Grazing on snack food |
+| Teens | Iron (especially girls), calcium, protein | Energy drinks, skipped meals |
+| 20–50 years | Fiber, protein spread, omega-3 | Alcohol, late-night eating |
+| 50+ | Protein leverage, B12, vitamin D | Muscle loss, fading appetite |
+| Pregnancy | Folate, iron, iodine | Raw fish, unpasteurized, high-mercury fish |
+
+### Three rules that beat every table
+1. **Protein at every meal** matters more after 50 than at 25 — same body, worse recycling.
+2. **Texture variety before 12 months** lowers picky-eating risk more than any trick applied later.
+3. **Hydration declines with age** because thirst signaling dulls — schedule water, don't wait for it.
+
+Tell me an age and a food — "is sushi okay for my 4-year-old?" — and I'll get specific.`;
+
+const FALLBACK = [
+`## Everything food — that's the whole brief
+
+Point me at whatever's in front of you:
+
+- **Recipes** — build dinner from what's already in your fridge
+- **Cook-alongs** — I guide, you cook, one step at a time
+- **Health checks** — score a dish, then fix its weak spots
+- **Nutrition** — macros and micros, scaled to real portions
+- **Age-specific eating** — first solids to eating well at 80
+
+Or throw something narrower at me:
+
+\`\`\`text
+"plan a high-protein week under $60"
+"is my toddler's lunch balanced?"
+"convert this cake recipe to gluten-free"
+"what should I eat before a 10K?"
+\`\`\`
+
+Where do we start?`,
+`## Happy to dig into that
+
+A few things I'm particularly good at, in case they're useful:
+
+1. **Reinventing leftovers** — tell me what's in the fridge
+2. **Live cook-alongs** — say "cook risotto with me" and I'll pace you through it
+3. **Decoding labels** — attach a photo of any nutrition label
+4. **Age-fit food calls** — "is this okay for a 2-year-old?"
+
+Give me an ingredient, a dish or a goal, and I'll take it from there.`];
+
+const HELP_MD = `### Quick fixes
+- **Rice catching on the bottom?** Heat down a notch, splash of stock, scrape gently — recovered.
+- **Too thick?** Stock, a ladle at a time. Risotto forgives thickness easily.
+- **Too loose?** Keep stirring off the heat for 2 minutes — it tightens fast.
+- **No wine?** Skip it; add ½ tbsp lemon juice with the first ladle of stock instead.
+
+Say **next** whenever you're ready to move on.`;
+
+const CLOSE_MD = `### Service notes
+
+- Serve **immediately** — risotto waits for no one, and it tightens as it sits.
+- A spoon of good olive oil and grated lemon zest over the top never hurt anyone.
+- Fill the pot with water **now**, before the starch sets. Future you says thanks.
+
+What's next on the menu?`;
+
+const COOK_STEPS = [
+`## Cook-along: risotto alla milanese
+
+We'll take this one step at a time — I'll wait for you. Type **next** when ready to move on, or **help** if anything looks wrong.
+
+### Step 1 — Mise en place (5 min)
+- 320 g **carnaroli or arborio** rice
+- 1.2 L **stock** (chicken or veg), at a bare simmer in a pot beside you
+- 1 onion, finely diced · 3 cloves garlic
+- 120 ml **dry white wine**
+- 90 g cold butter · 80 g **parmigiano**, grated
+- Saffron pinch in 50 ml warm stock (optional, but worth it)
+
+Get everything measured *before* the stove goes on — risotto waits for no one.
+
+Say **next** when your station is set.`,
+`### Step 2 — The soffritto (5 min)
+
+Medium heat, generous olive oil. Onion and a pinch of salt — sweat until **translucent and sweet, no color**. You're building the flavor floor.
+
+If it browns, lower the heat and carry on — small drama, no rescue needed.
+
+Say **next** when the onion turns glassy.`,
+`### Step 3 — Toast the rice (2 min)
+
+Rice in. Stir constantly — each grain should come out **pearl-edged and hot**, about 90 seconds. You'll smell it turn from raw starch to toasted.
+
+Then garlic, 30 seconds. Don't let it color.
+
+Say **next** when your kitchen smells like a risoteria.`,
+`### Step 4 — Deglaze (2 min)
+
+Wine in, all at once. Stir until the pan is **nearly dry** — the alcohol boils off, the acidity stays.
+
+Ladle 1 of stock next. From here the rhythm is: **stir, wait for absorption, add a ladle.** Gentle heat, patient hands.
+
+Say **next** after your first two ladles are absorbed.`,
+`### Step 5 — The 16-minute stir
+
+Keep the rhythm: ladle, stir, absorb, repeat. The rice should always be **wet but never soupy**.
+
+Start tasting at minute 14. You're chasing **al dente with a creamy flow** — the *all'onda* wave when the pot tilts.
+
+Say **next** when it's two minutes from done — still a firm chalk line in the center of a grain.`,
+`### Step 6 — Mantecatura (the important one)
+
+**Off the heat entirely.** Cold butter and parmigiano in, then beat it hard with a wooden spoon for a full minute — this is what makes it glossy and luxuriant. Loosen with a final ladle; it should **spread slowly on a plate**.
+
+Rest 2 minutes. Plate flat, more parm, black pepper, saffron threads if you splurged.
+
+**That's it — you just made proper risotto.** How's the texture?`];
+
+const ARTIFACTS = {
+  recipe:{ kind:'Recipe', title:'Lemon-garlic chicken thighs', md:RECIPE_MD },
+  risotto:{ kind:'Recipe', title:'Risotto alla Milanese', md:
+`# Risotto alla Milanese
+Serves 4 · 45 min · Medium difficulty
+
+## Ingredients
+| Item | Amount |
+|---|---|
+| Carnaroli or arborio rice | 320 g |
+| Chicken or vegetable stock | 1.2 L |
+| Dry white wine | 120 ml |
+| Onion | 1, finely diced |
+| Garlic | 3 cloves |
+| Butter, cold | 90 g |
+| Parmigiano Reggiano | 80 g, grated |
+| Saffron (optional) | 1 pinch |
+
+## Method
+1. Sweat the onion in olive oil until translucent, no color.
+2. Toast the rice 90 seconds; add garlic for the last 30.
+3. Deglaze with wine; reduce until nearly dry.
+4. Add stock one ladle at a time, stirring, about 16 minutes.
+5. Off heat: beat in cold butter and parmigiano for 1 minute.
+6. Rest 2 minutes; serve flat on warm plates.
+
+*The risotto is finished when it waves — all'onda — slowly across the plate.*` }
+};
+
+/* ================= mock brain ================= */
+function cookNext(){
+  if(cook.step < COOK_STEPS.length){
+    const s = COOK_STEPS[cook.step++];
+    const last = cook.step === COOK_STEPS.length;
+    return { text:s, artifact: last ? ARTIFACTS.risotto : null };
+  }
+  cook.active = false; updateCookPill();
+  return { text: CLOSE_MD };
+}
+function brain(text, opts = {}){
+  const t = text.toLowerCase().trim();
+  if(cook.active && /^(next|done|continue|ready)( step)?[\s!.]*$/.test(t)) return cookNext();
+  if(cook.active && /help|stuck|burn|wrong|too (thick|thin|loose|dry)/.test(t)) return { text: HELP_MD };
+  if(/cook.?along|step.?by.?step|guide me|risotto|live cook|on call/.test(t)){
+    cook.active = true; cook.step = 0; updateCookPill();
+    return cookNext();
+  }
+  if(/nutrition|calorie|macro|breakdown/.test(t)) return { text: NUTRITION_MD };
+  if(/health|score|ramen|junk|good for me|bad for me/.test(t)) return { text: HEALTH_MD };
+  if(/year.?old|\bkids?\b|child|toddler|baby|pregnan|elder|senior|\bteens?\b|\bage\b|diabet/.test(t)) return { text: AGE_MD };
+  if(/recipe|cook me|what can i (make|cook)|dinner|chicken|pasta|bake|ingredient/.test(t)) return { text: RECIPE_MD, artifact: ARTIFACTS.recipe };
+  const v = opts.regen ? (fallbackIdx + 1) : fallbackIdx++;
+  return { text: FALLBACK[v % 2] };
+}
+
+/* ================= markdown renderer ================= */
+function inlineMd(s){
+  return esc(s)
+    .replace(/`([^`]+)`/g, '<code class="ic">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(((?:[^()\s]+|\([^()\s]*\))+)\)/g, (_, label, rawUrl) => {
+      const decodedUrl = rawUrl.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      if(!/^(https?:\/\/|\/)/i.test(decodedUrl)) return label;
+      const safeHref = decodedUrl.replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+    });
+}
+function codeBlock(lang, code){
+  return `<div class="code"><div class="code-h"><span>${esc(lang)}</span><button class="code-copy" data-act="codecopy" data-copy="${encodeURIComponent(code)}">${icon('copy',14)}Copy</button></div><pre><code>${esc(code)}</code></pre></div>`;
+}
+function buildList(items){
+  let i = 0;
+  items.forEach(it => it.level = it.ind >= 2 ? Math.floor(it.ind / 2) : 0);
+  function rec(level){
+    const ord = items[i].ord;
+    let out = ord ? '<ol>' : '<ul>';
+    while(i < items.length && items[i].level === level){
+      out += `<li><span>${inlineMd(items[i].text)}</span>`;
+      i++;
+      if(i < items.length && items[i].level > level) out += rec(items[i].level);
+      out += '</li>';
+    }
+    return out + (ord ? '</ol>' : '</ul>');
+  }
+  return rec(items[0].level);
+}
+function renderMd(src){
+  const lines = String(src).split('\n');
+  let html = '', i = 0, para = [];
+  const flush = () => { if(para.length){ html += '<p>' + inlineMd(para.join(' ')) + '</p>'; para = []; } };
+  while(i < lines.length){
+    const L = lines[i];
+    if(/^```/.test(L)){
+      flush();
+      const lang = L.slice(3).trim() || 'text'; i++;
+      const buf = [];
+      while(i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+      i++;
+      html += codeBlock(lang, buf.join('\n')); continue;
+    }
+    if(/^\s*$/.test(L)){ flush(); i++; continue; }
+    let m;
+    if(m = L.match(/^(#{1,4})\s+(.*)/)){ flush(); const l = Math.min(m[1].length + 1, 5); html += `<h${l}>${inlineMd(m[2])}</h${l}>`; i++; continue; }
+    if(/^(---|\*\*\*)\s*$/.test(L)){ flush(); html += '<hr>'; i++; continue; }
+    if(/^>\s?/.test(L)){
+      flush(); const q = [];
+      while(i < lines.length && /^>\s?/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ''));
+      html += '<blockquote>' + inlineMd(q.join(' ')) + '</blockquote>'; continue;
+    }
+    if(/^\|.+\|$/.test(L) && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i+1])){
+      flush();
+      const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = row(L); i += 2;
+      const rows = [];
+      while(i < lines.length && /^\|.+\|$/.test(lines[i])) rows.push(row(lines[i++]));
+      html += '<div class="tbl"><table><thead><tr>' + head.map(h => `<th>${inlineMd(h)}</th>`).join('') +
+        '</tr></thead><tbody>' + rows.map(r => '<tr>' + r.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') +
+        '</tbody></table></div>';
+      continue;
+    }
+    if(m = L.match(/^(\s*)([-*]|\d+\.)\s+(.*)$/)){
+      flush();
+      const items = [];
+      while(i < lines.length && (m = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.*)$/))){
+        items.push({ ind:m[1].length, ord:/\d/.test(m[2]), text:m[3] }); i++;
+      }
+      html += buildList(items); continue;
+    }
+    para.push(L.trim()); i++;
+  }
+  flush();
+  return html;
+}
+
+/* ================= UI helpers ================= */
+let toastT;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function copyText(text, msg = 'Copied to clipboard'){
+  const done = () => toast(msg);
+  if(navigator.clipboard?.writeText){ navigator.clipboard.writeText(text).then(done).catch(() => fallback()); }
+  else fallback();
+  function fallback(){
+    const ta = document.createElement('textarea'); ta.value = text;
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    ta.remove();
+  }
+}
+const pop = $('#pop'); let popAnchor = null;
+function openPop(anchor, items, align = 'left'){
+  popAnchor = anchor;
+  pop.innerHTML = items.map((it, i) =>
+    `<button class="pop-it ${it.danger ? 'danger' : ''}" data-i="${i}">${it.icon ? icon(it.icon, 16) : ''}<span class="pop-l">${it.label}${it.sub ? `<span class="pop-sub">${it.sub}</span>` : ''}</span>${it.check ? `<span class="pop-check">${icon('check', 15)}</span>` : ''}</button>`
+  ).join('');
+  pop.classList.add('show'); pop.style.visibility = 'hidden';
+  requestAnimationFrame(() => {
+    const r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    let x = align === 'right' ? r.right - pw : r.left;
+    x = Math.max(8, Math.min(x, innerWidth - pw - 8));
+    let y = r.bottom + 6;
+    if(y + ph > innerHeight - 8) y = Math.max(8, r.top - ph - 6);
+    pop.style.left = x + 'px'; pop.style.top = y + 'px'; pop.style.visibility = '';
+  });
+  pop.onclick = e => {
+    const b = e.target.closest('.pop-it'); if(!b) return;
+    items[+b.dataset.i].fn?.(); closePop();
+  };
+}
+function closePop(){ pop.classList.remove('show'); popAnchor = null; }
+document.addEventListener('click', e => {
+  if(pop.classList.contains('show') && !pop.contains(e.target) && !(popAnchor && popAnchor.contains(e.target))) closePop();
+}, true);
+
+let modalOk = null;
+function confirmModal(title, body, okLabel, fn){
+  $('#mTitle').textContent = title; $('#mBody').textContent = body;
+  $('#mOk').textContent = okLabel; modalOk = fn;
+  $('#modal').classList.add('show');
+}
+ $('#mCancel').onclick = () => $('#modal').classList.remove('show');
+ $('#mOk').onclick = () => { $('#modal').classList.remove('show'); modalOk?.(); };
+ $('#modal').addEventListener('click', e => { if(e.target === e.currentTarget) e.currentTarget.classList.remove('show'); });
+
+/* ================= sidebar ================= */
+function groupIdx(at){
+  const d0 = new Date().setHours(0,0,0,0);
+  if(at >= d0) return 0;
+  if(at >= d0 - DAY) return 1;
+  if(at >= d0 - 7*DAY) return 2;
+  if(at >= d0 - 30*DAY) return 3;
+  return 4;
+}
+const GROUPS = ['Today','Yesterday','Previous 7 days','Previous 30 days','Older'];
+
+function renderSidebar(){
+  const q = $('#sbSearch').value.trim().toLowerCase();
+  const groups = GROUPS.map(g => ({ label:g, chats:[] }));
+  let found = 0;
+  store.chats.forEach(c => {
+    if(q && !c.title.toLowerCase().includes(q)) return;
+    found++; groups[groupIdx(c.at)].chats.push(c);
+  });
+  const scroll = $('#sbScroll');
+  scroll.innerHTML = groups.filter(g => g.chats.length).map(g =>
+    `<div class="sb-label">${g.label}</div>` +
+    g.chats.map(c =>
+      `<div class="sb-row ${c.id === store.activeId ? 'active' : ''}" data-id="${c.id}">
+        <span class="t">${esc(c.title)}</span>
+        <button class="cr-menu" title="Chat options">${icon('dots', 17)}</button>
+      </div>`
+    ).join('')
+  ).join('') || `<div class="sb-empty">${q ? 'No chats match your search' : 'No conversations yet'}</div>`;
+
+  const rail = $('#sbRail');
+  rail.innerHTML =
+    `<button class="rail-btn" data-rail="new" title="New chat">${icon('pen')}</button>
+     <button class="rail-btn" data-rail="search" title="Search chats">${icon('search')}</button>
+     <div class="rail-sep"></div>` +
+    store.chats.slice(0, 6).map(c =>
+      `<button class="rail-dot ${c.id === store.activeId ? 'active' : ''}" data-id="${c.id}" title="${esc(c.title)}">${esc((c.title[0] || '?').toUpperCase())}</button>`
+    ).join('') +
+    `<div style="flex:1"></div>
+     <button class="rail-btn" data-rail="settings" title="Settings">${icon('gear')}</button>
+     <span class="avatar" style="width:32px;height:32px">A</span>`;
+}
+function renderSidebarSafe(){ renderSidebar(); }
+
+ $('#sbScroll').addEventListener('click', e => {
+  const menu = e.target.closest('.cr-menu');
+  const row = e.target.closest('.sb-row');
+  if(!row) return;
+  const c = store.chats.find(x => x.id === row.dataset.id);
+  if(menu){ rowMenu(menu, c); return; }
+  if(row.querySelector('.cr-edit')) return;
+  switchChat(c.id);
+});
+ $('#sbRail').addEventListener('click', e => {
+  const r = e.target.closest('[data-rail]');
+  if(r){
+    if(r.dataset.rail === 'new') newChat();
+    else if(r.dataset.rail === 'search'){ $('#app').classList.remove('rail'); store.rail = false; save(); setTimeout(() => $('#sbSearch').focus(), 260); }
+    else if(r.dataset.rail === 'settings') openSettings();
+    return;
+  }
+  const dot = e.target.closest('.rail-dot');
+  if(dot) switchChat(dot.dataset.id);
+});
+function rowMenu(anchor, c){
+  openPop(anchor, [
+    { icon:'pen', label:'Rename', fn:() => startRename(c.id) },
+    { icon:'share', label:'Share', fn:() => copyText('https://foodlens.app/c/' + c.id, 'Chat link copied') },
+    { icon:'trash', label:'Delete', danger:true, fn:() =>
+      confirmModal('Delete chat?', `"${c.title}" will be permanently removed.`, 'Delete', () => deleteChat(c.id)) }
+  ], 'right');
+}
+function startRename(id){
+  const row = $(`.sb-row[data-id="${id}"] .t`);
+  if(!row) return;
+  const c = store.chats.find(x => x.id === id);
+  const inp = document.createElement('input');
+  inp.className = 'cr-edit'; inp.value = c.title; inp.maxLength = 60;
+  row.replaceWith(inp); inp.focus(); inp.select();
+  const commit = () => {
+    c.title = inp.value.trim() || c.title; save();
+    renderSidebarSafe();
+    if(c.id === store.activeId) $('#tbTitle').textContent = c.title;
+  };
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); inp.blur(); } if(e.key === 'Escape'){ inp.value = c.title; inp.blur(); } });
+  inp.addEventListener('blur', commit);
+}
+function deleteChat(id){
+  store.chats = store.chats.filter(c => c.id !== id);
+  if(store.activeId === id){ store.activeId = null; renderChat(); }
+  save(); renderSidebarSafe(); toast('Chat deleted');
+}
+ $('#sbSearch').addEventListener('input', renderSidebarSafe);
+ $('#sbSearch').addEventListener('keydown', e => { if(e.key === 'Escape'){ e.target.value = ''; renderSidebarSafe(); e.target.blur(); } });
+
+/* ================= chat rendering ================= */
+const col = $('#chatcol'), scroller = $('#scroller');
+const activeChat = () => store.chats.find(c => c.id === store.activeId) || null;
+
+function greeting(){
+  const h = new Date().getHours();
+  return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
+const CARDS = [
+  { icon:'hat', t:'Cook me dinner', d:'Build a recipe from what is already in your fridge',
+    p:'I have chicken thighs, lemons, garlic and rice. Make me a dinner recipe.' },
+  { icon:'phone', t:'Cook-along, live', d:'Step-by-step guidance, one move at a time',
+    p:'Cook risotto along with me, step by step. Ask me before each step.' },
+  { icon:'heart', t:'Is it healthy?', d:'Score any dish and fix its weak spots',
+    p:'Is a bowl of instant ramen healthy? Score it and tell me how to improve it.' },
+  { icon:'chart', t:'Full nutrition breakdown', d:'Macros, micros and what they do for you',
+    p:'Give me a full nutrition breakdown of 2 eggs, sourdough toast and half an avocado.' }
+];
+const CHIPS = [
+  { t:'Food for a 70-year-old', p:'What foods are best for a 70-year-old?' },
+  { t:'Is sushi OK for my 4-year-old?', p:'Is sushi okay for my 4-year-old?' },
+  { t:'High-protein week under $60', p:'Plan a high-protein week under $60' },
+  { t:'Gluten-free baking swaps', p:'What are the best gluten-free baking swaps?' }
+];
+function emptyState(){
+  const d = document.createElement('div');
+  d.className = 'empty';
+  d.innerHTML = `
+    <svg class="e-mark" width="86" height="86" viewBox="0 0 86 86" fill="none" aria-hidden="true">
+      <g class="steam" stroke="var(--text3)" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path class="s1" d="M33 28c-2.5-3.5 2.5-5.5 0-9"/>
+        <path class="s2" d="M43 26c-2.5-4 2.5-6 0-10"/>
+        <path class="s3" d="M53 28c-2.5-3.5 2.5-5.5 0-9"/>
+      </g>
+      <circle cx="43" cy="52" r="20" fill="var(--accent)"/>
+      <path d="M35.5 59.5c0-6.2 4.6-10.8 10.8-10.8 0 6.2-4.6 10.8-10.8 10.8Z" fill="#FDFCF7" fill-opacity=".93"/>
+    </svg>
+    <h1 class="e-title">${greeting()}<span class="e-accent">, chef.</span></h1>
+    <p class="e-sub">Recipes, live cook-alongs, health checks, nutrition breakdowns, age-by-age eating — ask me anything about food.</p>
+    <div class="e-grid">${CARDS.map(c =>
+      `<button class="e-card" data-prompt="${esc(c.p)}"><span class="e-ic">${icon(c.icon)}</span><span class="e-t">${c.t}</span><span class="e-d">${c.d}</span></button>`
+    ).join('')}</div>
+    <div class="e-live-wrap">
+      <button class="e-live-btn voice-home" id="btnVoiceHome" type="button" data-act="startvoicecall" aria-label="Voice call: Cook with me live">
+        <span class="e-live-ic">${icon('phone', 20)}</span>
+        <span class="e-live-meta">
+          <span class="e-live-title">Voice call · Cook with me</span>
+          <span class="e-live-sub">Hands-free voice coaching · no camera needed</span>
+        </span>
+      </button>
+      <button class="e-live-btn" id="btnLiveHome" type="button" data-act="startlive" aria-label="Video call: Cook with me live">
+        <span class="e-live-ic">${icon('video', 20)}</span>
+        <span class="e-live-meta">
+          <span class="e-live-title">Video call · Cook with me</span>
+          <span class="e-live-sub">Real-time camera &amp; voice coaching</span>
+        </span>
+      </button>
+    </div>
+    <div class="e-chips">${CHIPS.map(c =>
+      `<button class="e-chip" data-prompt="${esc(c.p)}">${c.t}</button>`
+    ).join('')}</div>`;
+  return d;
+}
+function userNode(m){
+  const d = document.createElement('div');
+  d.className = 'msg user';
+  d.innerHTML = `
+    ${m.att?.length ? `<div class="u-chips">${m.att.map(a => `<span class="u-chip">${icon('image', 13)}${esc(a)}</span>`).join('')}</div>` : ''}
+    <div class="bubble">${esc(m.t).replace(/\n/g, '<br>')}</div>
+    <button class="u-edit" title="Edit message" aria-label="Edit message">${icon('pen', 15)}</button>`;
+  d.querySelector('.u-edit').onclick = () => { $('#input').value = m.t; autoGrow(); updateSend(); $('#input').focus(); };
+  return d;
+}
+function assistantNode(m, idx, live = false){
+  const d = document.createElement('div');
+  d.className = 'msg assistant' + (live ? ' streaming' : '');
+  d.dataset.i = idx ?? '';
+  d.innerHTML = `
+    <span class="av">${MARK(28)}</span>
+    <div class="msg-main">
+      <div class="msg-body md"></div>
+      <div class="actions">
+        <button class="a-btn" data-act="copy" title="Copy">${icon('copy', 16)}</button>
+        <button class="a-btn" data-act="up" title="Good answer">${icon('tup', 16)}</button>
+        <button class="a-btn" data-act="down" title="Bad answer">${icon('tdown', 16)}</button>
+        <button class="a-btn a-regen" data-act="regen" title="Regenerate">${icon('regen', 16)}</button>
+        <button class="a-btn" data-act="share" title="Share">${icon('share', 16)}</button>
+      </div>
+    </div>`;
+  const body = d.querySelector('.msg-body');
+  body.innerHTML = renderMd(m.t);
+  if(m.art) body.appendChild(artifactCard(m.art, idx));
+  return d;
+}
+function artifactCard(a, idx){
+  const d = document.createElement('button');
+  d.className = 'art-card'; d.setAttribute('data-act', 'openart');
+  d.innerHTML = `
+    <span class="a-ic">${icon('book', 18)}</span>
+    <span><span class="a-k">${esc(a.kind)} · artifact</span><span class="a-t">${esc(a.title)}</span></span>
+    <span class="a-open">Open ${icon('eye', 15)}</span>`;
+  return d;
+}
+function renderChat(){
+  closeArtifact();
+  const c = activeChat();
+  $('#tbTitle').textContent = c ? c.title : 'Foodlens';
+  col.innerHTML = '';
+  if(!c){ col.appendChild(emptyState()); return; }
+  c.msgs.forEach((m, i) => col.appendChild(m.r === 'u' ? userNode(m) : assistantNode(m, i)));
+  requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; stick = true; updateJump(); });
+}
+function switchChat(id){
+  if(streaming) abortFlag = true;
+  store.activeId = id; cook.active = false; cook.step = 0; updateCookPill();
+  save(); renderSidebarSafe(); renderChat();
+  if(isMobile()) closeDrawer();
+}
+function newChat(){
+  if(streaming) abortFlag = true;
+  store.activeId = null; cook.active = false; cook.step = 0; updateCookPill();
+  save(); renderSidebarSafe(); renderChat();
+  $('#input').focus();
+  if(isMobile()) closeDrawer();
+}
+
+/* ================= message actions (delegation) ================= */
+col.addEventListener('click', e => {
+  const card = e.target.closest('[data-prompt]');
+  if(card){ $('#input').value = card.dataset.prompt; autoGrow(); updateSend(); send(); return; }
+  const btn = e.target.closest('[data-act]');
+  if(!btn) return;
+  const act = btn.dataset.act;
+  if(act === 'startvoicecall'){ startVoiceCall(); return; }
+  if(act === 'startlive'){ startLiveCall(); return; }
+  if(act === 'codecopy'){ copyText(decodeURIComponent(btn.dataset.copy), 'Code copied'); return; }
+  const c = activeChat(); if(!c) return;
+  const msgEl = btn.closest('.msg');
+  const idx = msgEl ? +msgEl.dataset.i : -1;
+  const m = c.msgs[idx];
+  if(act === 'openart'){ if(m?.art) openArtifact(m.art); return; }
+  if(!m) return;
+  if(act === 'copy'){ copyText(m.t, 'Reply copied'); }
+  else if(act === 'share'){ copyText(m.t, 'Reply copied to share'); }
+  else if(act === 'up' || act === 'down'){
+    const other = msgEl.querySelector(act === 'up' ? '[data-act="down"]' : '[data-act="up"]');
+    other?.classList.remove('on');
+    btn.classList.toggle('on');
+    if(btn.classList.contains('on')) toast(act === 'up' ? 'Thanks for the feedback' : 'Noted — I will do better');
+  }
+  else if(act === 'regen'){ regenerate(c, msgEl); }
+});
+function regenerate(c, msgEl){
+  if(streaming) return;
+  let ui = c.msgs.length - 1;
+  while(ui >= 0 && c.msgs[ui].r !== 'u') ui--;
+  if(ui < 0) return;
+  const prev = c.msgs[ui].t;
+  if(cook.active && /^(next|done|continue|ready)[\s!.]*$/i.test(prev.trim())) cook.step = Math.max(0, cook.step - 1);
+  c.msgs.pop(); msgEl.remove(); save();
+  streamReply(c, brain(prev, { regen:true }));
+}
+
+/* ================= streaming engine ================= */
+function scrollBottom(force){
+  if(force) stick = true;
+  if(stick) scroller.scrollTop = scroller.scrollHeight;
+}
+function setStreaming(on){
+  streaming = on;
+  $('#btnSend').classList.toggle('hidden', on);
+  $('#btnMic').classList.toggle('hidden', on || !!$('#input').value.trim());
+  $('#btnStop').classList.toggle('hidden', !on);
+}
+function updateCookPill(){
+  $('#sessionPill').classList.toggle('hidden', !cook.active);
+  if(cook.active) $('#spLabel').textContent = `Cook-along · step ${cook.step + 1} · say "next"`;
+}
+ $('#spEnd').onclick = () => { cook.active = false; updateCookPill(); toast('Cook-along ended'); };
+
+function streamReply(chat, reply){
+  setStreaming(true);
+  abortFlag = false;
+  const think = document.createElement('div');
+  think.className = 'msg assistant';
+  think.innerHTML = `<span class="av">${MARK(28)}</span><div class="msg-main"><div class="thinking"><span></span><span></span><span></span></div></div>`;
+  col.appendChild(think);
+  stick = true; scrollBottom(true);
+
+  setTimeout(() => {
+    think.remove();
+    const node = assistantNode({ t:'', r:'a' }, chat.msgs.length, true);
+    col.appendChild(node);
+    const body = node.querySelector('.msg-body');
+    const words = reply.text.match(/\S+\s*/g) || [reply.text];
+    let buf = '', wi = 0, done = false;
+
+    function paint(){
+      body.innerHTML = renderMd(buf);
+      const last = body.lastElementChild;
+      const c = document.createElement('span'); c.className = 'cursor';
+      (last && !['HR'].includes(last.tagName) ? last : body).appendChild(c);
+      scrollBottom();
+    }
+    function finish(complete){
+      if(done) return;
+      done = true; clearTimeout(streamTimer);
+      body.innerHTML = renderMd(complete ? reply.text : buf.trim());
+      if(complete && reply.artifact) body.appendChild(artifactCard(reply.artifact, chat.msgs.length));
+      node.classList.remove('streaming');
+      chat.msgs.push({ r:'a', t: complete ? reply.text : buf.trim(), ...(complete && reply.artifact ? { art: reply.artifact } : {}) });
+      save(); setStreaming(false); updateSend();
+      scrollBottom();
+    }
+    function tick(){
+      if(abortFlag){ finish(false); return; }
+      const n = 2 + Math.floor(Math.random() * 2);
+      for(let k = 0; k < n && wi < words.length; k++) buf += words[wi++];
+      paint();
+      if(wi < words.length) streamTimer = setTimeout(tick, 26 + Math.random() * 42);
+      else finish(true);
+    }
+    tick();
+  }, 650 + Math.random() * 650);
+}
+
+/* ================= composer ================= */
+const input = $('#input');
+function autoGrow(){
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 190) + 'px';
+}
+function updateSend(){
+  if(streaming){ setStreaming(true); return; }
+  const has = !!input.value.trim();
+  $('#btnSend').classList.toggle('hidden', !has);
+  $('#btnMic').classList.toggle('hidden', has);
+  $('#btnStop').classList.add('hidden');
+}
+input.addEventListener('input', () => { autoGrow(); updateSend(); });
+input.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); }
+});
+ $('#btnSend').onclick = send;
+ $('#btnStop').onclick = () => { abortFlag = true; };
+
+function send(){
+  const t = input.value.trim();
+  if(!t || streaming) return;
+  let c = activeChat();
+  if(!c){
+    c = { id:uid(), title: t.length > 44 ? t.slice(0, 44).trimEnd() + '…' : t, at: Date.now(), msgs: [] };
+    store.chats.unshift(c); store.activeId = c.id;
+  }
+  const att = pendAtts.slice(); pendAtts = []; renderAttach();
+  c.msgs.push({ r:'u', t, ...(att.length ? { att } : {}) });
+  if(col.querySelector('.empty')) col.innerHTML = '';
+  col.appendChild(userNode({ r:'u', t, att }));
+  input.value = ''; autoGrow(); updateSend();
+  $('#tbTitle').textContent = c.title;
+  save(); renderSidebarSafe();
+  stick = true; scrollBottom(true);
+  streamReply(c, brain(t));
+}
+
+/* attachments */
+function renderAttach(){
+  $('#attachRow').innerHTML = pendAtts.map((a, i) =>
+    `<span class="att-chip">${icon('image', 13)}${esc(a)}<button data-rm="${i}" aria-label="Remove">${icon('x', 12)}</button></span>`
+  ).join('');
+}
+ $('#attachRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]');
+  if(b){ pendAtts.splice(+b.dataset.rm, 1); renderAttach(); }
+});
+ $('#btnAttach').onclick = () => openPop($('#btnAttach'), [
+  { icon:'image', label:'Photo of a dish', sub:'Identify ingredients, estimate portions', fn:() => { pendAtts.push('dish-photo.jpg'); renderAttach(); input.focus(); } },
+  { icon:'eye', label:'Nutrition label scan', sub:'Decode a label in seconds', fn:() => { pendAtts.push('label-scan.jpg'); renderAttach(); input.focus(); } },
+  { icon:'file', label:'Recipe document', sub:'PDF, photo or scan', fn:() => { pendAtts.push('my-recipe.pdf'); renderAttach(); input.focus(); } }
+]);
+
+/* mic (visual demo state) */
+function stopMic(done){
+  clearTimeout(micT); listening = false;
+  $('#btnMic').classList.remove('listening');
+  input.placeholder = 'Ask anything about food';
+  if(done){
+    input.value = 'What can I cook with chickpeas, spinach and coconut milk?';
+    autoGrow(); updateSend(); input.focus();
+  }
+}
+ $('#btnMic').onclick = () => {
+  if(listening){ stopMic(false); return; }
+  listening = true;
+  $('#btnMic').classList.add('listening');
+  input.placeholder = 'Listening…';
+  micT = setTimeout(() => stopMic(true), 2600);
+};
+
+/* model picker */
+const MODELS = [
+  { name:'Instant', icon:'clock', sub:'Quick answers, swaps and timing calls' },
+  { name:'Sense', icon:'hat', sub:'Everyday cooking companion' },
+  { name:'Chef Pro', icon:'flame', sub:'Deep nutrition, meal plans, cook-alongs' }
+];
+ $('#btnModel').onclick = () => openPop($('#btnModel'),
+  MODELS.map(m => ({
+    icon:m.icon, label:'Foodlens ' + m.name, sub:m.sub, check: store.model === m.name,
+    fn:() => { store.model = m.name; $('#modelName').textContent = m.name; save(); toast('Switched to Foodlens ' + m.name); }
+  }))
+);
+ $('#modelName').textContent = store.model;
+
+/* ================= scroll / jump ================= */
+function updateJump(){ $('#jumpBtn').classList.toggle('show', !stick && !col.querySelector('.empty')); }
+scroller.addEventListener('scroll', () => {
+  stick = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120;
+  updateJump();
+  if(pop.classList.contains('show')) closePop();
+}, { passive:true });
+ $('#jumpBtn').onclick = () => { stick = true; scroller.scrollTo({ top: scroller.scrollHeight, behavior:'smooth' }); };
+
+/* ================= artifact panel ================= */
+function openArtifact(a){
+  artCur = a;
+  $('#artKind').textContent = a.kind;
+  $('#artTitle').textContent = a.title;
+  $('#artPreview').innerHTML = renderMd(a.md);
+  $('#artCodeEl').textContent = a.md;
+  setTab('preview');
+  document.body.classList.add('art-open');
+  $('#artifact .art-body').scrollTop = 0;
+}
+function closeArtifact(){ document.body.classList.remove('art-open'); artCur = null; }
+function setTab(t){
+  $('#tabPrev').classList.toggle('on', t === 'preview');
+  $('#tabCode').classList.toggle('on', t === 'code');
+  $('#artPreview').classList.toggle('hidden', t !== 'preview');
+  $('#artCode').classList.toggle('hidden', t !== 'code');
+}
+ $('#tabPrev').onclick = () => setTab('preview');
+ $('#tabCode').onclick = () => setTab('code');
+ $('#artClose').onclick = closeArtifact;
+ $('#artCopy').onclick = () => artCur && copyText(artCur.md, 'Recipe source copied');
+
+/* ================= header controls ================= */
+ $('#btnTheme').onclick = () => {
+  store.theme = store.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = store.theme;
+  $('#btnTheme').innerHTML = icon(store.theme === 'light' ? 'moon' : 'sun');
+  save();
+};
+ $('#btnShare').onclick = () => {
+  const c = activeChat();
+  if(!c){ toast('Nothing to share yet'); return; }
+  copyText('https://foodlens.app/c/' + c.id, 'Chat link copied');
+};
+function openSettings(){
+  openPop($('#btnSettings'), [
+    { icon:'sun', label:'Light theme', check: store.theme === 'light', fn:() => { store.theme = 'light'; document.documentElement.dataset.theme = 'light'; $('#btnTheme').innerHTML = icon('moon'); save(); } },
+    { icon:'moon', label:'Dark theme', check: store.theme === 'dark', fn:() => { store.theme = 'dark'; document.documentElement.dataset.theme = 'dark'; $('#btnTheme').innerHTML = icon('sun'); save(); } },
+    { icon:'file', label:'Export chat history', sub:'Download as .json', fn:() => {
+        const blob = new Blob([JSON.stringify(store.chats, null, 2)], { type:'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'foodlens-chats.json'; a.click();
+        URL.revokeObjectURL(a.href);
+        toast('Chat history exported');
+      } },
+    { icon:'trash', label:'Clear all chats', danger:true, fn:() =>
+        confirmModal('Clear all chats?', 'Your entire local history will be permanently removed.', 'Clear all', () => {
+          store.chats = []; store.activeId = null; save();
+          renderSidebarSafe(); renderChat(); toast('History cleared');
+        }) }
+  ]);
+}
+ $('#btnSettings').onclick = openSettings;
+
+/* sidebar toggle & drawer */
+function closeDrawer(){ $('#sidebar').classList.remove('open'); $('#backdrop').classList.remove('show'); }
+ $('#btnSidebar').onclick = () => {
+  if(isMobile()){
+    $('#sidebar').classList.toggle('open');
+    $('#backdrop').classList.toggle('show', $('#sidebar').classList.contains('open'));
+  } else {
+    store.rail = !store.rail;
+    $('#app').classList.toggle('rail', store.rail);
+    save();
+  }
+};
+ $('#btnNew').onclick = newChat;
+ $('#btnCloseSb').onclick = closeDrawer;
+ $('#backdrop').onclick = closeDrawer;
+addEventListener('resize', () => { if(!isMobile()) closeDrawer(); });
+
+/* ================= keyboard shortcuts ================= */
+function focusSearch(){
+  if(isMobile()){ $('#sidebar').classList.add('open'); $('#backdrop').classList.add('show'); }
+  else if($('#app').classList.contains('rail')){ $('#app').classList.remove('rail'); store.rail = false; save(); }
+  setTimeout(() => { $('#sbSearch').focus(); $('#sbSearch').select(); }, isMobile() ? 280 : 260);
+}
+document.addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '');
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); focusSearch(); }
+  else if((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'o'){ e.preventDefault(); newChat(); }
+  else if(e.key === '/' && !typing){ e.preventDefault(); focusSearch(); }
+  else if(e.key === 'Escape'){
+    if($('#voiceCallOverlay').classList.contains('show')) endVoiceCall();
+    else if($('#liveCallOverlay').classList.contains('show')) endLiveCall();
+    else if(pop.classList.contains('show')) closePop();
+    else if($('#modal').classList.contains('show')) $('#modal').classList.remove('show');
+    else if(document.body.classList.contains('art-open')) closeArtifact();
+    else if($('#sidebar').classList.contains('open')) closeDrawer();
+  }
+});
+
+/* ================= boot ================= */
+ $('#brandMark').innerHTML = MARK(22);
+ $('#liveBrandMark').innerHTML = MARK(22);
+ $('#vcBrandMark').innerHTML = MARK(22);
+ $('#vcOrbMark').innerHTML = MARK(42);
+ $('#penIc').innerHTML = icon('pen', 17);
+ $('#searchIc').innerHTML = icon('search', 16);
+ $('#gearIc').innerHTML = icon('gear', 17);
+ $('#btnCloseSb').innerHTML = icon('x', 18);
+ $('#btnSidebar').innerHTML = icon('panel');
+ $('#btnTheme').innerHTML = icon(store.theme === 'light' ? 'moon' : 'sun');
+ $('#btnShare').innerHTML = icon('share', 19);
+ $('#btnAttach').innerHTML = icon('plus', 19);
+ $('#btnVoiceCall').innerHTML = icon('phone', 18);
+ $('#btnVideoCall').innerHTML = icon('video', 19);
+ $('#btnMic').innerHTML = icon('mic', 19);
+ $('#btnSend').innerHTML = icon('up', 17);
+ $('#btnStop').innerHTML = icon('stop');
+ $('#chevIc').innerHTML = icon('chev', 14);
+ $('#downIc').innerHTML = icon('down', 15);
+ $('#tabPrev').innerHTML = icon('eye', 15) + 'Preview';
+ $('#tabCode').innerHTML = icon('code', 15) + 'Code';
+ $('#artCopy').innerHTML = icon('copy', 17);
+ $('#artClose').innerHTML = icon('x', 18);
+ $('#spEnd').innerHTML = icon('x', 13);
+ $('#liveCamOffIc').innerHTML = icon('videoOff', 34);
+ $('#liveMuteIc').innerHTML = icon('mic', 18);
+ $('#liveCamIc').innerHTML = icon('video', 18);
+ $('#liveEndIc').innerHTML = icon('phone', 17);
+ $('#vcMuteIc').innerHTML = icon('mic', 18);
+ $('#vcCamIc').innerHTML = icon('video', 18);
+ $('#vcEndIc').innerHTML = icon('phone', 17);
+ $('#vcSendIc').innerHTML = icon('up', 16);
+
+renderSidebarSafe();
+renderChat();
+updateSend();
+input.focus();
+
+/* ================================================================
+   BACKEND WIRING — replaces the mock brain with the real API.
+   Overrides demo logic below. No markup or style changes.
+   ================================================================ */
+const FL = {
+  sid: (() => {
+    let s = localStorage.getItem('fl.sid');
+    if (!s) { s = crypto.randomUUID ? crypto.randomUUID() : 'g-' + uid(); localStorage.setItem('fl.sid', s); }
+    return s;
+  })(),
+  files: [], pendingImage: null, voice: false, user: null, abort: null, audio: null, rec: null
+};
+
+/* ---- history sync: server = cross-device copy, localStorage = cache ---- */
+let syncT = null;
+function scheduleSync() {
+  clearTimeout(syncT);
+  syncT = setTimeout(() => { const c = activeChat(); if (c && c.msgs.length) syncChat(c); }, 1200);
+}
+async function syncChat(chat) {
+  try {
+    await fetch('/api/history', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: FL.sid, chat: {
+        id: chat.id, title: chat.title, updatedAt: chat.at,
+        messages: chat.msgs.filter(m => m.t).map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t }))
+      } }) });
+  } catch (e) {}
+}
+async function loadServerHistory() {
+  try {
+    const r = await fetch('/api/history?sessionId=' + encodeURIComponent(FL.sid));
+    if (!r.ok) return;
+    const j = await r.json();
+    for (const s of (j.chats || [])) {
+      if (store.chats.some(c => c.id === s.id)) continue;
+      const d = await fetch('/api/history/' + encodeURIComponent(s.id) + '?sessionId=' + encodeURIComponent(FL.sid));
+      if (!d.ok) continue;
+      const full = (await d.json()).chat;
+      store.chats.push({ id: full.id, title: full.title, at: full.updatedAt,
+        msgs: (full.messages || []).map(m => ({ r: m.role === 'user' ? 'u' : 'a', t: m.content })) });
+    }
+    _save(); renderSidebarSafe();
+  } catch (e) {}
+}
+
+/* ---- auth (optional Google, guest-first) ---- */
+function setUser(u) {
+  FL.user = u;
+  const b = document.querySelector('.sb-profile b');
+  const sub = document.querySelector('.sb-profile div span');
+  const sbAv = document.querySelector('.sb-profile .avatar');
+  const top = document.querySelector('.tb-avatar');
+  if (u) {
+    if (sbAv) sbAv.textContent = (u.name || 'U')[0].toUpperCase();
+    if (b) b.textContent = u.name || 'You';
+    if (sub) sub.textContent = u.email || '';
+    if (top) { top.textContent = (u.name || 'U')[0].toUpperCase(); top.title = u.name || 'Account'; }
+  } else {
+    if (b) b.textContent = 'Guest';
+    if (sub) sub.textContent = 'Tap avatar to sign in';
+    if (top) top.title = 'Sign in with Google';
+  }
+}
+function looksLikeUrdu(text) {
+  if (/[\u0600-\u06FF]/.test(text)) return true;
+  return /\b(kya|hai|hain|kaise|batao|bana|banaye|banao|mein|aur|nahi|acha|theek|chahiye|khana|chawal|roti|dahi|adrak|gosht|sabzi|bacha|bachay|bacchon)\b/i.test(text);
+}
+function authPop(anchor) {
+  if (FL.user) {
+    openPop(anchor, [
+      { icon: 'check', label: FL.user.name || 'Signed in', sub: FL.user.email },
+      { icon: 'x', label: 'Sign out', fn: async () => {
+        try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+        setUser(null); toast('Signed out');
+      } }
+    ]);
+  } else {
+    openPop(anchor, [
+      { icon: 'up', label: 'Continue with Google', sub: 'Sync your history across devices',
+        fn: async () => {
+          try {
+            const r = await fetch('/api/auth/login?format=json&sid=' + encodeURIComponent(FL.sid));
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.url) {
+              toast(j.error || 'Google login is not set up yet.');
+              return;
+            }
+            const popup = window.open(j.url, 'foodlens_oauth', 'width=520,height=640');
+            if (!popup) {
+              toast('Please allow popups to sign in with Google.');
+            }
+          } catch (e) {
+            toast('Google login is not available right now.');
+          }
+        } }
+    ]);
+  }
+}
+window.addEventListener('message', e => {
+  if (!e.origin.endsWith('.run.app') && !e.origin.includes('localhost') && e.origin !== location.origin) return;
+  if (e.data && e.data.type === 'OAUTH_AUTH_SUCCESS') {
+    loadSession();
+    toast('Signed in with Google');
+  }
+});
+async function loadSession() {
+  try {
+    const j = await (await fetch('/api/auth/session')).json();
+    setUser(j.user || null);
+    if (j.user) loadServerHistory();
+  } catch (e) {}
+}
+
+/* ---- voice: speak replies + mic → transcribe → chat ---- */
+async function speak(text, userText) {
+  try {
+    if (FL.audio) { FL.audio.pause(); FL.audio = null; }
+    if (userText && looksLikeUrdu(userText)) {
+      toast('Voice replies are in English for now');
+    }
+    const r = await fetch('/api/voice/speak', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text.slice(0, 900) }) });
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      if (j.error) toast(j.error);
+      return;
+    }
+    const url = URL.createObjectURL(await r.blob());
+    FL.audio = new Audio(url);
+    FL.audio.onended = () => URL.revokeObjectURL(url);
+    FL.audio.play().catch(() => {});
+  } catch (e) {}
+}
+ $('#btnMic').onclick = () => {
+  if (FL.rec && FL.rec.state === 'recording') { FL.rec.stop(); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('Voice needs HTTPS or localhost'); return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+    const chunks = [];
+    FL.rec = new MediaRecorder(stream);
+    FL.rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    FL.rec.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      $('#btnMic').classList.remove('listening');
+      input.placeholder = 'Ask anything about food';
+      const blob = new Blob(chunks, { type: FL.rec.mimeType || 'audio/webm' });
+      if (blob.size < 2000) { toast('Speak a little longer, then tap the mic again'); return; }
+      toast('Transcribing…');
+      const fd = new FormData();
+      fd.append('audio', blob, 'speech.webm');
+      try {
+        const r = await fetch('/api/voice/transcribe', { method: 'POST', body: fd });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || 'Could not transcribe that');
+        if (!j.text) { toast('Could not hear that — try again'); return; }
+        input.value = j.text; autoGrow(); updateSend();
+        FL.voice = true;
+        send();
+      } catch (e) { toast(e.message || 'Could not transcribe that'); }
+    };
+    FL.rec.start();
+    $('#btnMic').classList.add('listening');
+    input.placeholder = 'Listening… tap the mic again to send';
+    setTimeout(() => { if (FL.rec && FL.rec.state === 'recording') FL.rec.stop(); }, 20000);
+  }).catch(() => toast('Microphone permission denied'));
+};
+
+/* ---- overrides: everything below replaces demo behaviour ---- */
+const _save = save, _deleteChat = deleteChat, _renderAttach = renderAttach;
+save = function() { _save(); scheduleSync(); };
+renderAttach = function() { _renderAttach(); if (!pendAtts.length) FL.files = []; };
+deleteChat = function(id) {
+  _deleteChat(id);
+  fetch('/api/history/' + encodeURIComponent(id) + '?sessionId=' + encodeURIComponent(FL.sid), { method: 'DELETE' }).catch(() => {});
+};
+
+ $('#btnSend').onclick = () => send();
+ $('#btnStop').onclick = () => { abortFlag = true; try { FL.abort && FL.abort.abort(); } catch (e) {} if (FL.audio) FL.audio.pause(); };
+
+function stripArtifactTags(raw) {
+  let text = raw, artifact = null;
+  const am = text.match(/\[\[ARTIFACT:\s*([^\]|]+)\s*\|\s*([^\]]+?)\s*\]\]([\s\S]*?)(?:\[\[\/ARTIFACT\]\]|\s*$)/);
+  if (am) {
+    artifact = { kind: am[1].trim(), title: am[2].trim(), md: am[3].trim() };
+    text = (text.slice(0, am.index) + text.slice(am.index + am[0].length)).trim();
+  }
+  return { text, artifact };
+}
+
+/* streamChat → POST /api/chat, renders live SSE tokens word-by-word with Stop abort */
+async function streamChat(c, userText) {
+  const t = userText.toLowerCase();
+  if (/cook.?along|step[- ]by[- ]step|guide me|walk me through|cook with me|on (a )?call/.test(t)) { cook.active = true; cook.step = 0; }
+  if (cook.active && /^(next|done|ok|continue|ready)( step)?[\s!.?,]*$/i.test(userText.trim())) cook.step++;
+  updateCookPill();
+
+  const prior = (c ? c.msgs.slice(0, -1) : []).filter(m => m.t).slice(-20)
+    .map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t }));
+  const image = FL.pendingImage; FL.pendingImage = null;
+  const voice = FL.voice; FL.voice = false;
+
+  setStreaming(true);
+  abortFlag = false;
+  FL.abort = new AbortController();
+
+  const think = document.createElement('div');
+  think.className = 'msg assistant';
+  think.innerHTML = `<span class="av">${MARK(28)}</span><div class="msg-main"><div class="thinking"><span></span><span></span><span></span></div></div>`;
+  col.appendChild(think);
+  stick = true; scrollBottom(true);
+
+  let node = null, body = null;
+  const ensureNode = () => {
+    if (node) return;
+    think.remove();
+    node = assistantNode({ t: '', r: 'a' }, c.msgs.length, true);
+    col.appendChild(node);
+    body = node.querySelector('.msg-body');
+  };
+  const paintLive = (rawText) => {
+    ensureNode();
+    const visible = rawText.replace(/\[\[ARTIFACT:[\s\S]*$/, '').trim();
+    body.innerHTML = renderMd(visible);
+    const last = body.lastElementChild;
+    const cur = document.createElement('span'); cur.className = 'cursor';
+    (last && !['HR'].includes(last.tagName) ? last : body).appendChild(cur);
+    scrollBottom();
+  };
+
+  let raw = '', artifact = null;
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: FL.sid,
+        messages: [...prior, { role: 'user', content: userText }],
+        image: image || null,
+        mode: cook.active ? 'cook-along' : 'chat',
+        voice: voice || undefined
+      }),
+      signal: FL.abort.signal
+    });
+
+    if (!res.ok || !res.body) {
+      let msg = 'Server error — please try again.';
+      try { const j = await res.json(); if (j.error) msg = j.error; } catch (e) {}
+      throw new Error(msg);
+    }
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '', err = null, eof = false;
+
+    while (!eof) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line.startsWith('data:')) continue;
+        const p = line.slice(5).trim();
+        if (p === '[DONE]') { eof = true; break; }
+        try {
+          const j = JSON.parse(p);
+          if (j.error) { err = j.error; }
+          else if (j.delta) {
+            raw += j.delta;
+            paintLive(raw);
+          } else if (j.artifact) {
+            artifact = j.artifact;
+          }
+        } catch (e) {}
+      }
+      if (abortFlag) {
+        try { reader.cancel(); } catch (e) {}
+        break;
+      }
+    }
+
+    if (err && !raw.trim()) throw new Error(err);
+
+    const parsed = stripArtifactTags(raw);
+    const finalText = parsed.text.trim();
+    const finalArt = artifact || parsed.artifact;
+
+    if (finalText) {
+      ensureNode();
+      body.innerHTML = renderMd(finalText);
+      if (finalArt && !abortFlag) body.appendChild(artifactCard(finalArt, c.msgs.length));
+      node.classList.remove('streaming');
+      c.msgs.push({ r: 'a', t: finalText, ...(finalArt && !abortFlag ? { art: finalArt } : {}) });
+      save();
+      if (voice && !abortFlag) speak(finalText, userText);
+    } else if (!abortFlag) {
+      const emptyMsg = "I didn't catch a reply from the kitchen — please try sending that again.";
+      ensureNode();
+      body.innerHTML = renderMd(emptyMsg);
+      node.classList.remove('streaming');
+      c.msgs.push({ r: 'a', t: emptyMsg });
+      save();
+    } else {
+      think.remove();
+      if (node) node.remove();
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') {
+      const parsed = stripArtifactTags(raw);
+      const partial = parsed.text.trim();
+      if (partial) {
+        ensureNode();
+        body.innerHTML = renderMd(partial);
+        node.classList.remove('streaming');
+        c.msgs.push({ r: 'a', t: partial });
+        save();
+      } else {
+        think.remove();
+        if (node) node.remove();
+      }
+    } else {
+      const isNetwork = e instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(e && e.message || ''));
+      const errMsg = isNetwork
+        ? "I can't reach the kitchen right now — check your connection and try again"
+        : ((e && e.message) || 'Something went wrong. Please try again.');
+      ensureNode();
+      body.innerHTML = renderMd(errMsg);
+      node.classList.remove('streaming');
+      c.msgs.push({ r: 'a', t: errMsg });
+      save();
+    }
+  } finally {
+    setStreaming(false);
+    updateSend();
+    scrollBottom();
+  }
+}
+
+send = function() {
+  const t = input.value.trim();
+  if (!t || streaming) return;
+  let c = activeChat();
+  if (!c) {
+    c = { id: uid(), title: t.length > 44 ? t.slice(0, 44).trimEnd() + '…' : t, at: Date.now(), msgs: [] };
+    store.chats.unshift(c); store.activeId = c.id;
+  }
+  const att = pendAtts.slice(); pendAtts = [];
+  const image = FL.files[0] || null; FL.files = [];
+  renderAttach();
+  const um = { r: 'u', t, ...(att.length ? { att } : {}) };
+  c.msgs.push(um);
+  if (col.querySelector('.empty')) col.innerHTML = '';
+  col.appendChild(userNode(um));
+  input.value = ''; autoGrow(); updateSend();
+  $('#tbTitle').textContent = c.title;
+  save(); renderSidebarSafe();
+  stick = true; scrollBottom(true);
+  FL.pendingImage = image;
+  streamChat(c, t);
+};
+
+regenerate = function(c, msgEl) {
+  if (streaming) return;
+  let ui = c.msgs.length - 1;
+  while (ui >= 0 && c.msgs[ui].r !== 'u') ui--;
+  if (ui < 0) return;
+  const prev = c.msgs[ui].t;
+  c.msgs.pop(); msgEl.remove(); save();
+  streamChat(c, prev);
+};
+
+/* attach → real image file (feeds the vision model) */
+ $('#btnAttach').onclick = () => {
+  const fi = document.createElement('input');
+  fi.type = 'file'; fi.accept = 'image/png,image/jpeg,image/webp';
+  fi.onchange = () => {
+    const f = fi.files && fi.files[0];
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { toast('Image too large — 5 MB max'); return; }
+    const rd = new FileReader();
+    rd.onload = () => { FL.files = [String(rd.result)]; pendAtts = [f.name]; renderAttach(); input.focus(); };
+    rd.readAsDataURL(f);
+  };
+  fi.click();
+};
+
+/* avatars → sign in / sign out */
+const topAv = document.querySelector('.tb-avatar');
+const sbAv = document.querySelector('.sb-profile .avatar');
+if (topAv) topAv.onclick = e => authPop(e.currentTarget);
+if (sbAv) sbAv.onclick = e => authPop(e.currentTarget);
+
+/* ---- Live Video Call ("Cook with me live") via Gemini Live WebSocket ---- */
+const LIVE = {
+  active: false,
+  userEnded: false,
+  hadError: false,
+  muted: false,
+  camOff: false,
+  ready: false,
+  ws: null,
+  stream: null,
+  captureCtx: null,
+  processor: null,
+  sourceNode: null,
+  silentGain: null,
+  playCtx: null,
+  nextStartTime: 0,
+  activeSources: new Set(),
+  videoTimer: null,
+  canvas: document.createElement('canvas'),
+  turns: [],
+  activeTurn: { role: null, text: '' }
+};
+
+function setLiveStatus(state, label) {
+  const badge = $('#liveStatusBadge');
+  const textEl = $('#liveStatusText');
+  if (badge) badge.dataset.state = state;
+  if (textEl) textEl.textContent = label;
+}
+
+function showLiveError(message) {
+  LIVE.hadError = true;
+  const box = $('#liveErrorBox');
+  if (box) {
+    box.textContent = message;
+    box.classList.remove('hidden');
+  }
+  setLiveStatus('error', 'Error');
+}
+
+function clearLiveError() {
+  LIVE.hadError = false;
+  const box = $('#liveErrorBox');
+  if (box) {
+    box.textContent = '';
+    box.classList.add('hidden');
+  }
+}
+
+function renderLiveTranscript() {
+  const el = $('#liveTranscript');
+  if (!el) return;
+  const list = LIVE.turns.slice();
+  if (LIVE.activeTurn.text.trim()) {
+    list.push({ role: LIVE.activeTurn.role, text: LIVE.activeTurn.text });
+  }
+  if (!list.length) {
+    el.innerHTML = '<div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Foodlens will guide you by voice.</div>';
+    return;
+  }
+  el.innerHTML = list.map(t =>
+    `<div class="live-turn ${t.role === 'ai' ? 'ai' : 'user'}">` +
+      `<span class="live-turn-who">${t.role === 'ai' ? 'Foodlens' : 'You'}</span>` +
+      `<div class="live-turn-txt">${esc(t.text.trim())}</div>` +
+    `</div>`
+  ).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+function appendLiveTranscript(role, chunk) {
+  if (!chunk) return;
+  if (LIVE.activeTurn.role && LIVE.activeTurn.role !== role && LIVE.activeTurn.text.trim()) {
+    LIVE.turns.push({ role: LIVE.activeTurn.role, text: LIVE.activeTurn.text.trim() });
+    LIVE.activeTurn = { role: null, text: '' };
+  }
+  LIVE.activeTurn.role = role;
+  LIVE.activeTurn.text += chunk;
+  renderLiveTranscript();
+}
+
+function flushLiveTurn() {
+  if (LIVE.activeTurn.text.trim()) {
+    LIVE.turns.push({ role: LIVE.activeTurn.role || 'ai', text: LIVE.activeTurn.text.trim() });
+  }
+  LIVE.activeTurn = { role: null, text: '' };
+  renderLiveTranscript();
+}
+
+function bytesToBase64(bytes) {
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function base64ToUint8(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function floatToPcm16Base64(floatData, inSampleRate) {
+  const targetRate = 16000;
+  let samples = floatData;
+  if (inSampleRate && inSampleRate !== targetRate) {
+    const ratio = inSampleRate / targetRate;
+    const newLen = Math.max(1, Math.floor(floatData.length / ratio));
+    samples = new Float32Array(newLen);
+    for (let i = 0; i < newLen; i++) {
+      const idx = i * ratio;
+      const i0 = Math.floor(idx);
+      const i1 = Math.min(floatData.length - 1, i0 + 1);
+      const frac = idx - i0;
+      samples[i] = floatData[i0] * (1 - frac) + floatData[i1] * frac;
+    }
+  }
+  const buf = new ArrayBuffer(samples.length * 2);
+  const view = new DataView(buf);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return bytesToBase64(new Uint8Array(buf));
+}
+
+function stopQueuedAudio() {
+  for (const src of LIVE.activeSources) {
+    try { src.stop(); } catch (e) {}
+  }
+  LIVE.activeSources.clear();
+  LIVE.nextStartTime = 0;
+  if (LIVE.active && !LIVE.hadError && LIVE.ready) {
+    setLiveStatus(LIVE.muted ? 'muted' : 'listening', LIVE.muted ? 'Muted' : 'Listening');
+  }
+}
+
+function playPcm24k(b64) {
+  if (!LIVE.playCtx || !LIVE.active) return;
+  if (LIVE.playCtx.state === 'suspended') {
+    LIVE.playCtx.resume().catch(() => {});
+  }
+  const bytes = base64ToUint8(b64);
+  const sampleCount = Math.floor(bytes.byteLength / 2);
+  if (!sampleCount) return;
+  const audioBuffer = LIVE.playCtx.createBuffer(1, sampleCount, 24000);
+  const channel = audioBuffer.getChannelData(0);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let i = 0; i < sampleCount; i++) {
+    channel[i] = view.getInt16(i * 2, true) / 32768;
+  }
+  const src = LIVE.playCtx.createBufferSource();
+  src.buffer = audioBuffer;
+  src.connect(LIVE.playCtx.destination);
+  const now = LIVE.playCtx.currentTime;
+  if (LIVE.nextStartTime < now) {
+    LIVE.nextStartTime = now + 0.04;
+  }
+  src.start(LIVE.nextStartTime);
+  LIVE.nextStartTime += audioBuffer.duration;
+  LIVE.activeSources.add(src);
+  setLiveStatus('speaking', 'Speaking');
+  src.onended = () => {
+    LIVE.activeSources.delete(src);
+    if (LIVE.activeSources.size === 0 && LIVE.active && !LIVE.hadError && LIVE.ready) {
+      setLiveStatus(LIVE.muted ? 'muted' : 'listening', LIVE.muted ? 'Muted' : 'Listening');
+    }
+  };
+}
+
+function sendVideoFrame() {
+  if (!LIVE.active || !LIVE.ready || LIVE.camOff || !LIVE.ws || LIVE.ws.readyState !== WebSocket.OPEN) return;
+  const video = $('#liveVideo');
+  if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+  const maxW = 640;
+  const scale = Math.min(1, maxW / video.videoWidth);
+  const w = Math.max(1, Math.round(video.videoWidth * scale));
+  const h = Math.max(1, Math.round(video.videoHeight * scale));
+  LIVE.canvas.width = w;
+  LIVE.canvas.height = h;
+  const ctx = LIVE.canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.drawImage(video, 0, 0, w, h);
+  const dataUrl = LIVE.canvas.toDataURL('image/jpeg', 0.72);
+  const base64 = dataUrl.split(',')[1];
+  if (base64) {
+    try {
+      LIVE.ws.send(JSON.stringify({ type: 'video', data: base64 }));
+    } catch (e) {}
+  }
+}
+
+function updateLiveControlButtons() {
+  const muteBtn = $('#liveMuteBtn');
+  const camBtn = $('#liveCamBtn');
+  if (muteBtn) {
+    muteBtn.classList.toggle('off', LIVE.muted);
+    $('#liveMuteIc').innerHTML = icon(LIVE.muted ? 'micOff' : 'mic', 18);
+    $('#liveMuteLbl').textContent = LIVE.muted ? 'Unmute' : 'Mute';
+    muteBtn.setAttribute('aria-label', LIVE.muted ? 'Unmute microphone' : 'Mute microphone');
+  }
+  if (camBtn) {
+    camBtn.classList.toggle('off', LIVE.camOff);
+    $('#liveCamIc').innerHTML = icon(LIVE.camOff ? 'videoOff' : 'video', 18);
+    $('#liveCamLbl').textContent = LIVE.camOff ? 'Camera on' : 'Camera off';
+    camBtn.setAttribute('aria-label', LIVE.camOff ? 'Turn camera on' : 'Turn camera off');
+  }
+  $('#liveCamOff')?.classList.toggle('hidden', !LIVE.camOff);
+}
+
+function cleanupLiveCall() {
+  LIVE.active = false;
+  LIVE.ready = false;
+  clearInterval(LIVE.videoTimer);
+  LIVE.videoTimer = null;
+  stopQueuedAudio();
+  if (LIVE.processor) {
+    try { LIVE.processor.disconnect(); } catch (e) {}
+    LIVE.processor.onaudioprocess = null;
+    LIVE.processor = null;
+  }
+  if (LIVE.sourceNode) {
+    try { LIVE.sourceNode.disconnect(); } catch (e) {}
+    LIVE.sourceNode = null;
+  }
+  if (LIVE.silentGain) {
+    try { LIVE.silentGain.disconnect(); } catch (e) {}
+    LIVE.silentGain = null;
+  }
+  if (LIVE.captureCtx) {
+    LIVE.captureCtx.close().catch(() => {});
+    LIVE.captureCtx = null;
+  }
+  if (LIVE.playCtx) {
+    LIVE.playCtx.close().catch(() => {});
+    LIVE.playCtx = null;
+  }
+  if (LIVE.stream) {
+    LIVE.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+    LIVE.stream = null;
+  }
+  const video = $('#liveVideo');
+  if (video) video.srcObject = null;
+  if (LIVE.ws) {
+    try { LIVE.ws.close(); } catch (e) {}
+    LIVE.ws = null;
+  }
+}
+
+function endLiveCall() {
+  LIVE.userEnded = true;
+  cleanupLiveCall();
+  const overlay = $('#liveCallOverlay');
+  if (overlay) {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+}
+
+async function startLiveCall() {
+  if (LIVE.active) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('Camera and microphone require HTTPS or localhost');
+    return;
+  }
+
+  LIVE.active = true;
+  LIVE.userEnded = false;
+  LIVE.muted = false;
+  LIVE.camOff = false;
+  LIVE.ready = false;
+  LIVE.turns = [];
+  LIVE.activeTurn = { role: null, text: '' };
+  clearLiveError();
+  $('#liveModelTag').textContent = '';
+  renderLiveTranscript();
+  updateLiveControlButtons();
+  setLiveStatus('connecting', 'Starting camera…');
+
+  const overlay = $('#liveCallOverlay');
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+
+  try {
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+    } catch (constraintErr) {
+      stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    }
+
+    if (!LIVE.active) {
+      stream.getTracks().forEach(t => t.stop());
+      return;
+    }
+
+    LIVE.stream = stream;
+    const video = $('#liveVideo');
+    video.srcObject = stream;
+    video.play().catch(() => {});
+
+    setLiveStatus('connecting', 'Connecting to Foodlens Live…');
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      LIVE.captureCtx = new AudioCtx({ sampleRate: 16000 });
+      LIVE.playCtx = new AudioCtx({ sampleRate: 24000 });
+      LIVE.captureCtx.resume().catch(() => {});
+      LIVE.playCtx.resume().catch(() => {});
+
+      const source = LIVE.captureCtx.createMediaStreamSource(stream);
+      const processor = LIVE.captureCtx.createScriptProcessor(4096, 1, 1);
+      const silentGain = LIVE.captureCtx.createGain();
+      silentGain.gain.value = 0;
+      source.connect(processor);
+      processor.connect(silentGain);
+      silentGain.connect(LIVE.captureCtx.destination);
+      LIVE.sourceNode = source;
+      LIVE.processor = processor;
+      LIVE.silentGain = silentGain;
+
+      processor.onaudioprocess = e => {
+        if (!LIVE.active || !LIVE.ready || LIVE.muted || !LIVE.ws || LIVE.ws.readyState !== WebSocket.OPEN) return;
+        const pcmB64 = floatToPcm16Base64(e.inputBuffer.getChannelData(0), LIVE.captureCtx.sampleRate);
+        try {
+          LIVE.ws.send(JSON.stringify({ type: 'audio', data: pcmB64 }));
+        } catch (err) {}
+      };
+    }
+
+    const wsProto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+    const ws = new WebSocket(`${wsProto}${location.host}/api/live-call`);
+    LIVE.ws = ws;
+
+    ws.onmessage = ev => {
+      if (!LIVE.active) return;
+      let msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.type === 'ready') {
+        LIVE.ready = true;
+        if (msg.model) $('#liveModelTag').textContent = msg.model;
+        setLiveStatus(LIVE.muted ? 'muted' : 'listening', LIVE.muted ? 'Muted' : 'Listening');
+        sendVideoFrame();
+        clearInterval(LIVE.videoTimer);
+        LIVE.videoTimer = setInterval(sendVideoFrame, 1000);
+      } else if (msg.type === 'audio' && msg.data) {
+        playPcm24k(msg.data);
+      } else if (msg.type === 'inputTranscript' && msg.text) {
+        appendLiveTranscript('user', msg.text);
+      } else if (msg.type === 'outputTranscript' && msg.text) {
+        appendLiveTranscript('ai', msg.text);
+      } else if (msg.type === 'interrupted') {
+        stopQueuedAudio();
+        flushLiveTurn();
+      } else if (msg.type === 'turnComplete') {
+        flushLiveTurn();
+      } else if (msg.type === 'error') {
+        showLiveError(msg.message || 'Gemini Live connection error.');
+      }
+    };
+
+    ws.onerror = () => {
+      if (!LIVE.active || LIVE.userEnded) return;
+      if (!LIVE.hadError) showLiveError('WebSocket connection error while connecting to /api/live-call.');
+    };
+
+    ws.onclose = ev => {
+      if (!LIVE.active || LIVE.userEnded) return;
+      LIVE.ready = false;
+      clearInterval(LIVE.videoTimer);
+      LIVE.videoTimer = null;
+      if (!LIVE.hadError) {
+        const reason = ev && ev.reason ? `: ${ev.reason}` : '';
+        showLiveError(`Live call disconnected (code ${ev ? ev.code : 1006}${reason}).`);
+      }
+    };
+  } catch (err) {
+    const msg = err && err.name === 'NotAllowedError'
+      ? 'Camera or microphone permission was denied. Please allow access and try again.'
+      : (err && err.message) || 'Could not start camera and microphone.';
+    showLiveError(msg);
+  }
+}
+
+$('#btnVideoCall').onclick = () => {
+  if (VC.active) endVoiceCall();
+  startLiveCall();
+};
+$('#liveEndBtn').onclick = endLiveCall;
+$('#liveMuteBtn').onclick = () => {
+  if (!LIVE.active) return;
+  LIVE.muted = !LIVE.muted;
+  if (LIVE.stream) {
+    LIVE.stream.getAudioTracks().forEach(t => { t.enabled = !LIVE.muted; });
+  }
+  updateLiveControlButtons();
+  if (!LIVE.hadError && LIVE.ready && LIVE.activeSources.size === 0) {
+    setLiveStatus(LIVE.muted ? 'muted' : 'listening', LIVE.muted ? 'Muted' : 'Listening');
+  }
+};
+$('#liveCamBtn').onclick = () => {
+  if (!LIVE.active) return;
+  LIVE.camOff = !LIVE.camOff;
+  if (LIVE.stream) {
+    LIVE.stream.getVideoTracks().forEach(t => { t.enabled = !LIVE.camOff; });
+  }
+  updateLiveControlButtons();
+  if (!LIVE.camOff) sendVideoFrame();
+};
+
+/* ---- Dedicated Voice Call ("Cook with me live" hands-free audio) ---- */
+const VC = {
+  active: false,
+  userEnded: false,
+  hadError: false,
+  muted: false,
+  camOn: false,
+  ready: false,
+  micReady: false,
+  ws: null,
+  audioStream: null,
+  videoStream: null,
+  captureCtx: null,
+  processor: null,
+  sourceNode: null,
+  silentGain: null,
+  inAnalyser: null,
+  playCtx: null,
+  outAnalyser: null,
+  nextStartTime: 0,
+  activeSources: new Set(),
+  videoTimer: null,
+  timerInt: null,
+  startedAt: 0,
+  rafId: null,
+  canvas: document.createElement('canvas'),
+  turns: [],
+  activeTurn: { role: null, text: '' },
+  greetingSent: false
+};
+
+function vcGetMediaWithTimeout(constraints, ms = 8000, label = 'Microphone') {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    return Promise.reject(new Error(`${label} access requires HTTPS or localhost.`));
+  }
+  return Promise.race([
+    navigator.mediaDevices.getUserMedia(constraints),
+    new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${Math.round(ms / 1000)}s`)), ms))
+  ]);
+}
+
+function setVcStatus(state, label, headline, subline) {
+  const badge = $('#vcStatusBadge');
+  const stage = $('#vcStage');
+  const textEl = $('#vcStatusText');
+  if (badge) badge.dataset.state = state;
+  if (stage) stage.dataset.state = state;
+  if (textEl) textEl.textContent = label;
+  if (headline && $('#vcHeadline')) $('#vcHeadline').textContent = headline;
+  if (subline && $('#vcSubline')) $('#vcSubline').textContent = subline;
+}
+
+function showVcError(message, canRetryMic = false) {
+  const box = $('#vcErrorBox');
+  const msgEl = $('#vcErrorMsg');
+  const retryBtn = $('#vcRetryBtn');
+  if (msgEl) msgEl.textContent = message;
+  if (retryBtn) {
+    retryBtn.classList.remove('hidden');
+    retryBtn.textContent = canRetryMic ? 'Retry mic' : 'Reconnect';
+  }
+  if (box) box.classList.remove('hidden');
+}
+
+function clearVcError() {
+  VC.hadError = false;
+  const box = $('#vcErrorBox');
+  if (box) box.classList.add('hidden');
+  if ($('#vcErrorMsg')) $('#vcErrorMsg').textContent = '';
+}
+
+function renderVcTranscript() {
+  const el = $('#vcTranscript');
+  if (!el) return;
+  const list = VC.turns.slice();
+  if (VC.activeTurn.text.trim()) {
+    list.push({ role: VC.activeTurn.role, text: VC.activeTurn.text });
+  }
+  if (!list.length) {
+    el.innerHTML = '<div class="live-t-empty">Speak into your microphone or type a message below — Foodlens replies by voice in real time.</div>';
+    return;
+  }
+  el.innerHTML = list.map(t =>
+    `<div class="live-turn ${t.role === 'ai' ? 'ai' : 'user'}">` +
+      `<span class="live-turn-who">${t.role === 'ai' ? 'Foodlens' : 'You'}</span>` +
+      `<div class="live-turn-txt">${esc(t.text.trim())}</div>` +
+    `</div>`
+  ).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+function appendVcTranscript(role, chunk) {
+  if (!chunk) return;
+  if (VC.activeTurn.role && VC.activeTurn.role !== role && VC.activeTurn.text.trim()) {
+    VC.turns.push({ role: VC.activeTurn.role, text: VC.activeTurn.text.trim() });
+    VC.activeTurn = { role: null, text: '' };
+  }
+  VC.activeTurn.role = role;
+  VC.activeTurn.text += chunk;
+  renderVcTranscript();
+}
+
+function flushVcTurn() {
+  if (VC.activeTurn.text.trim()) {
+    VC.turns.push({ role: VC.activeTurn.role || 'ai', text: VC.activeTurn.text.trim() });
+  }
+  VC.activeTurn = { role: null, text: '' };
+  renderVcTranscript();
+}
+
+function updateVcIdleState() {
+  if (!VC.active || VC.hadError || !VC.ready) return;
+  if (VC.activeSources.size > 0) {
+    setVcStatus('speaking', 'Speaking', 'Foodlens is speaking', 'Listen for your next cooking cue — interrupt anytime.');
+  } else if (!VC.micReady) {
+    setVcStatus('listening', 'Text & voice', 'Ready — type or tap a prompt', 'No mic connected — type below and hear Foodlens speak.');
+  } else if (VC.muted) {
+    setVcStatus('muted', 'Muted', 'Microphone muted', 'Tap Unmute when you are ready to talk, or type below.');
+  } else {
+    setVcStatus('listening', 'Listening', 'Listening to your kitchen', 'Speak naturally — I will guide you step by step.');
+  }
+}
+
+function stopVcAudio() {
+  for (const src of VC.activeSources) {
+    try { src.stop(); } catch (e) {}
+  }
+  VC.activeSources.clear();
+  VC.nextStartTime = 0;
+  updateVcIdleState();
+}
+
+function playVcPcm24k(b64) {
+  if (!VC.playCtx || !VC.active) return;
+  if (VC.playCtx.state === 'suspended') {
+    VC.playCtx.resume().catch(() => {});
+  }
+  const bytes = base64ToUint8(b64);
+  const sampleCount = Math.floor(bytes.byteLength / 2);
+  if (!sampleCount) return;
+  const audioBuffer = VC.playCtx.createBuffer(1, sampleCount, 24000);
+  const channel = audioBuffer.getChannelData(0);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  for (let i = 0; i < sampleCount; i++) {
+    channel[i] = view.getInt16(i * 2, true) / 32768;
+  }
+  const src = VC.playCtx.createBufferSource();
+  src.buffer = audioBuffer;
+  if (VC.outAnalyser) {
+    src.connect(VC.outAnalyser);
+  } else {
+    src.connect(VC.playCtx.destination);
+  }
+  const now = VC.playCtx.currentTime;
+  if (VC.nextStartTime < now) {
+    VC.nextStartTime = now + 0.04;
+  }
+  src.start(VC.nextStartTime);
+  VC.nextStartTime += audioBuffer.duration;
+  VC.activeSources.add(src);
+  updateVcIdleState();
+  src.onended = () => {
+    VC.activeSources.delete(src);
+    updateVcIdleState();
+  };
+}
+
+function updateVcButtons() {
+  const muteBtn = $('#vcMuteBtn');
+  const camBtn = $('#vcCamBtn');
+  const sendBtn = $('#vcTextSend');
+  if (muteBtn) {
+    muteBtn.classList.toggle('off', VC.muted || !VC.micReady);
+    $('#vcMuteIc').innerHTML = icon(VC.muted || !VC.micReady ? 'micOff' : 'mic', 18);
+    $('#vcMuteLbl').textContent = !VC.micReady ? 'No mic' : (VC.muted ? 'Unmute' : 'Mute');
+    muteBtn.setAttribute('aria-label', VC.muted ? 'Unmute microphone' : 'Mute microphone');
+  }
+  if (camBtn) {
+    camBtn.classList.toggle('on', VC.camOn);
+    $('#vcCamIc').innerHTML = icon(VC.camOn ? 'video' : 'videoOff', 18);
+    $('#vcCamLbl').textContent = VC.camOn ? 'Hide camera' : 'Show camera';
+    camBtn.setAttribute('aria-label', VC.camOn ? 'Turn off optional camera' : 'Share camera optionally');
+  }
+  if (sendBtn) sendBtn.disabled = !VC.ready;
+  $('#vcAudioModeLabel').textContent = VC.micReady
+    ? (VC.camOn ? 'Microphone + camera preview' : 'Hands-free microphone')
+    : 'Text input + speaker audio';
+}
+
+function drawVcWaveform() {
+  if (!VC.active) return;
+  const canvas = $('#vcWaveCanvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2;
+    const baseR = w * 0.255;
+    let level = 0;
+
+    const analyser = VC.activeSources.size > 0 ? VC.outAnalyser : (!VC.muted && VC.micReady ? VC.inAnalyser : null);
+    let bins = null;
+    if (analyser) {
+      bins = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(bins);
+      let sum = 0;
+      const count = Math.min(28, bins.length);
+      for (let i = 0; i < count; i++) sum += bins[i];
+      level = count ? sum / (count * 255) : 0;
+    }
+
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#D97757';
+    const isSpeaking = VC.activeSources.size > 0;
+    const strokeCol = isSpeaking ? accent : (VC.micReady && !VC.muted ? '#2E8B57' : accent);
+
+    const bars = 40;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < bars; i++) {
+      const ang = (i / bars) * Math.PI * 2 - Math.PI / 2;
+      const binVal = bins ? (bins[(i * 2) % Math.min(48, bins.length)] || 0) / 255 : 0;
+      const pulse = VC.ready ? (Math.sin(performance.now() * 0.004 + i * 0.45) * 0.12 + 0.12) : 0.04;
+      const amp = Math.max(pulse, binVal * 0.95 + level * 0.35);
+      const len = 4 + amp * (w * 0.14);
+      const r0 = baseR + 10;
+      const r1 = r0 + len;
+      ctx.strokeStyle = strokeCol;
+      ctx.globalAlpha = 0.22 + Math.min(0.72, amp * 0.85);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+      ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  VC.rafId = requestAnimationFrame(drawVcWaveform);
+}
+
+function sendVcVideoFrame() {
+  if (!VC.active || !VC.ready || !VC.camOn || !VC.ws || VC.ws.readyState !== WebSocket.OPEN) return;
+  const video = $('#vcVideo');
+  if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) return;
+  const maxW = 640;
+  const scale = Math.min(1, maxW / video.videoWidth);
+  const w = Math.max(1, Math.round(video.videoWidth * scale));
+  const h = Math.max(1, Math.round(video.videoHeight * scale));
+  VC.canvas.width = w;
+  VC.canvas.height = h;
+  const ctx = VC.canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.drawImage(video, 0, 0, w, h);
+  const b64 = VC.canvas.toDataURL('image/jpeg', 0.72).split(',')[1];
+  if (b64) {
+    try { VC.ws.send(JSON.stringify({ type: 'video', data: b64 })); } catch (e) {}
+  }
+}
+
+function stopVcOptionalCamera() {
+  VC.camOn = false;
+  clearInterval(VC.videoTimer);
+  VC.videoTimer = null;
+  if (VC.videoStream) {
+    VC.videoStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+    VC.videoStream = null;
+  }
+  const v = $('#vcVideo');
+  if (v) v.srcObject = null;
+  $('#vcCamPip')?.classList.add('hidden');
+  updateVcButtons();
+}
+
+async function setupVcMicrophone() {
+  const stream = await vcGetMediaWithTimeout({
+    audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+  }, 8000, 'Microphone');
+
+  if (!VC.active) {
+    stream.getTracks().forEach(t => t.stop());
+    return;
+  }
+
+  VC.audioStream = stream;
+  VC.micReady = true;
+  VC.muted = false;
+  stream.getAudioTracks().forEach(t => { t.enabled = true; });
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (AudioCtx) {
+    if (!VC.captureCtx) VC.captureCtx = new AudioCtx({ sampleRate: 16000 });
+    VC.captureCtx.resume().catch(() => {});
+    const source = VC.captureCtx.createMediaStreamSource(stream);
+    const analyser = VC.captureCtx.createAnalyser();
+    analyser.fftSize = 128;
+    const processor = VC.captureCtx.createScriptProcessor(4096, 1, 1);
+    const silentGain = VC.captureCtx.createGain();
+    silentGain.gain.value = 0;
+
+    source.connect(analyser);
+    source.connect(processor);
+    processor.connect(silentGain);
+    silentGain.connect(VC.captureCtx.destination);
+
+    VC.sourceNode = source;
+    VC.inAnalyser = analyser;
+    VC.processor = processor;
+    VC.silentGain = silentGain;
+
+    processor.onaudioprocess = e => {
+      if (!VC.active || !VC.ready || VC.muted || !VC.ws || VC.ws.readyState !== WebSocket.OPEN) return;
+      const pcmB64 = floatToPcm16Base64(e.inputBuffer.getChannelData(0), VC.captureCtx.sampleRate);
+      try {
+        VC.ws.send(JSON.stringify({ type: 'audio', data: pcmB64 }));
+      } catch (err) {}
+    };
+  }
+  updateVcButtons();
+  updateVcIdleState();
+}
+
+function sendVcTextMessage(text) {
+  const clean = String(text || '').trim();
+  if (!clean || !VC.active || !VC.ready || !VC.ws || VC.ws.readyState !== WebSocket.OPEN) return false;
+  appendVcTranscript('user', clean);
+  flushVcTurn();
+  try {
+    VC.ws.send(JSON.stringify({ type: 'text', text: clean }));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function cleanupVoiceCall() {
+  VC.active = false;
+  VC.ready = false;
+  VC.micReady = false;
+  clearInterval(VC.timerInt);
+  VC.timerInt = null;
+  if (VC.rafId) {
+    cancelAnimationFrame(VC.rafId);
+    VC.rafId = null;
+  }
+  stopVcOptionalCamera();
+  stopVcAudio();
+  if (VC.processor) {
+    try { VC.processor.disconnect(); } catch (e) {}
+    VC.processor.onaudioprocess = null;
+    VC.processor = null;
+  }
+  if (VC.sourceNode) {
+    try { VC.sourceNode.disconnect(); } catch (e) {}
+    VC.sourceNode = null;
+  }
+  if (VC.inAnalyser) {
+    try { VC.inAnalyser.disconnect(); } catch (e) {}
+    VC.inAnalyser = null;
+  }
+  if (VC.silentGain) {
+    try { VC.silentGain.disconnect(); } catch (e) {}
+    VC.silentGain = null;
+  }
+  if (VC.captureCtx) {
+    VC.captureCtx.close().catch(() => {});
+    VC.captureCtx = null;
+  }
+  if (VC.outAnalyser) {
+    try { VC.outAnalyser.disconnect(); } catch (e) {}
+    VC.outAnalyser = null;
+  }
+  if (VC.playCtx) {
+    VC.playCtx.close().catch(() => {});
+    VC.playCtx = null;
+  }
+  if (VC.audioStream) {
+    VC.audioStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
+    VC.audioStream = null;
+  }
+  if (VC.ws) {
+    try { VC.ws.close(); } catch (e) {}
+    VC.ws = null;
+  }
+}
+
+function endVoiceCall() {
+  VC.userEnded = true;
+  cleanupVoiceCall();
+  const overlay = $('#voiceCallOverlay');
+  if (overlay) {
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+}
+
+async function startVoiceCall() {
+  if (VC.active) return;
+  if (LIVE.active) endLiveCall();
+
+  VC.active = true;
+  VC.userEnded = false;
+  VC.muted = false;
+  VC.camOn = false;
+  VC.ready = false;
+  VC.micReady = false;
+  VC.turns = [];
+  VC.activeTurn = { role: null, text: '' };
+  VC.greetingSent = false;
+  VC.startedAt = Date.now();
+  clearVcError();
+  $('#vcModelTag').textContent = '';
+  $('#vcTimer').textContent = '00:00';
+  renderVcTranscript();
+  updateVcButtons();
+  setVcStatus('connecting', 'Connecting…', 'Starting your voice call…', 'Connecting to Foodlens voice coaching — no camera needed.');
+
+  const overlay = $('#voiceCallOverlay');
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden', 'false');
+
+  VC.timerInt = setInterval(() => {
+    if (!VC.active) return;
+    const sec = Math.max(0, Math.floor((Date.now() - VC.startedAt) / 1000));
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    $('#vcTimer').textContent = `${m}:${s}`;
+  }, 1000);
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (AudioCtx) {
+    VC.playCtx = new AudioCtx({ sampleRate: 24000 });
+    VC.playCtx.resume().catch(() => {});
+    VC.outAnalyser = VC.playCtx.createAnalyser();
+    VC.outAnalyser.fftSize = 128;
+    VC.outAnalyser.connect(VC.playCtx.destination);
+  }
+
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    VC.rafId = requestAnimationFrame(drawVcWaveform);
+  }
+
+  try {
+    await setupVcMicrophone();
+  } catch (micErr) {
+    if (!VC.active) return;
+    const micMsg = micErr && micErr.name === 'NotAllowedError'
+      ? 'Microphone permission was denied — type below to chat and hear Foodlens speak.'
+      : `Microphone unavailable (${(micErr && micErr.message) || 'not found'}) — type below and hear Foodlens speak.`;
+    showVcError(micMsg, true);
+    updateVcButtons();
+  }
+
+  if (!VC.active) return;
+
+  const wsProto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+  const ws = new WebSocket(`${wsProto}${location.host}/api/live-call?mode=voice`);
+  VC.ws = ws;
+
+  ws.onmessage = ev => {
+    if (!VC.active) return;
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch (e) { return; }
+    if (msg.type === 'ready') {
+      VC.ready = true;
+      if (msg.model) $('#vcModelTag').textContent = msg.model;
+      updateVcButtons();
+      updateVcIdleState();
+      if (!VC.greetingSent) {
+        VC.greetingSent = true;
+        try {
+          ws.send(JSON.stringify({
+            type: 'text',
+            text: '[Voice call connected] Greet the user warmly in one short sentence as Foodlens and ask what they are cooking today.'
+          }));
+        } catch (e) {}
+      }
+    } else if (msg.type === 'audio' && msg.data) {
+      playVcPcm24k(msg.data);
+    } else if (msg.type === 'inputTranscript' && msg.text) {
+      appendVcTranscript('user', msg.text);
+    } else if (msg.type === 'outputTranscript' && msg.text) {
+      appendVcTranscript('ai', msg.text);
+    } else if (msg.type === 'interrupted') {
+      stopVcAudio();
+      flushVcTurn();
+    } else if (msg.type === 'turnComplete') {
+      flushVcTurn();
+    } else if (msg.type === 'error') {
+      VC.hadError = true;
+      setVcStatus('error', 'Error', 'Voice connection interrupted', msg.message || 'Please try again.');
+      showVcError(msg.message || 'Gemini Live connection error.', false);
+    }
+  };
+
+  ws.onerror = () => {
+    if (!VC.active || VC.userEnded) return;
+    if (!VC.hadError) {
+      VC.hadError = true;
+      setVcStatus('error', 'Error', 'Connection error', 'Could not connect to live voice call.');
+      showVcError('WebSocket connection error while connecting to /api/live-call.', false);
+    }
+  };
+
+  ws.onclose = ev => {
+    if (!VC.active || VC.userEnded) return;
+    VC.ready = false;
+    updateVcButtons();
+    if (!VC.hadError) {
+      VC.hadError = true;
+      const reason = ev && ev.reason ? `: ${ev.reason}` : '';
+      setVcStatus('error', 'Disconnected', 'Voice call ended', 'Tap End call or Reconnect to start a fresh call.');
+      showVcError(`Voice call disconnected (code ${ev ? ev.code : 1006}${reason}).`, false);
+    }
+  };
+}
+
+$('#btnVoiceCall').onclick = startVoiceCall;
+$('#vcEndBtn').onclick = endVoiceCall;
+$('#vcMuteBtn').onclick = async () => {
+  if (!VC.active) return;
+  if (!VC.micReady) {
+    try {
+      clearVcError();
+      await setupVcMicrophone();
+    } catch (err) {
+      showVcError(`Microphone unavailable (${(err && err.message) || 'error'}) — type below to continue.`, true);
+    }
+    return;
+  }
+  VC.muted = !VC.muted;
+  if (VC.audioStream) {
+    VC.audioStream.getAudioTracks().forEach(t => { t.enabled = !VC.muted; });
+  }
+  updateVcButtons();
+  updateVcIdleState();
+};
+$('#vcCamBtn').onclick = async () => {
+  if (!VC.active) return;
+  if (VC.camOn) {
+    stopVcOptionalCamera();
+    return;
+  }
+  try {
+    const vStream = await vcGetMediaWithTimeout({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 960 }, height: { ideal: 540 } }
+    }, 8000, 'Camera');
+    if (!VC.active) {
+      vStream.getTracks().forEach(t => t.stop());
+      return;
+    }
+    VC.videoStream = vStream;
+    VC.camOn = true;
+    const v = $('#vcVideo');
+    v.srcObject = vStream;
+    v.play().catch(() => {});
+    $('#vcCamPip').classList.remove('hidden');
+    updateVcButtons();
+    sendVcVideoFrame();
+    clearInterval(VC.videoTimer);
+    VC.videoTimer = setInterval(sendVcVideoFrame, 1000);
+  } catch (err) {
+    showVcError(`Camera unavailable (${(err && err.message) || 'denied'}) — voice call continues normally.`, !VC.micReady);
+  }
+};
+$('#vcRetryBtn').onclick = async () => {
+  if (!VC.active) return;
+  if (!VC.micReady && VC.ws && VC.ws.readyState === WebSocket.OPEN) {
+    clearVcError();
+    try {
+      await setupVcMicrophone();
+    } catch (err) {
+      showVcError(`Microphone unavailable (${(err && err.message) || 'error'}) — type below to continue.`, true);
+    }
+  } else {
+    endVoiceCall();
+    startVoiceCall();
+  }
+};
+$('#vcTextForm').onsubmit = e => {
+  e.preventDefault();
+  const inp = $('#vcTextInput');
+  if (!inp) return;
+  if (sendVcTextMessage(inp.value)) {
+    inp.value = '';
+  }
+};
+$('#vcPrompts').addEventListener('click', e => {
+  const btn = e.target.closest('[data-vc-prompt]');
+  if (!btn) return;
+  sendVcTextMessage(btn.dataset.vcPrompt);
+});
+
+window.addEventListener('pagehide', () => {
+  if (LIVE.active) endLiveCall();
+  if (VC.active) endVoiceCall();
+});
+
+loadSession();
+</script>
+</body>
+</html>
