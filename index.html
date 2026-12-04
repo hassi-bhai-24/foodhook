@@ -73,10 +73,10 @@ kbd{font:11px/1 var(--sans); color:var(--text3); border:1px solid var(--border);
 .sb-new{
   display:flex; align-items:center; gap:9px; width:100%; padding:9px 13px;
   border:1px solid var(--border); border-radius:999px; background:var(--surface);
-  font-size:14px; font-weight:600; transition:.15s ease;
+  font-size:14px; font-weight:600; line-height:1.2; transition:.15s ease;
 }
 .sb-new:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--border)); background:var(--surface); box-shadow:var(--shadow)}
-.sb-new kbd{margin-left:auto}
+.sb-new-ic{display:inline-flex; align-items:center; justify-content:center; flex:none; color:var(--text2)}
 .sb-search{position:relative; margin-top:9px}
 .sb-search .ic{position:absolute; left:11px; top:50%; translate:0 -50%; color:var(--text3)}
 .sb-search input{
@@ -259,14 +259,21 @@ main{flex:1; min-width:0; position:relative; display:flex; flex-direction:column
 #input:focus{outline:none}
 #input::placeholder{color:var(--text3)}
 .composer-bar{display:flex; align-items:center; gap:5px; padding:5px 6px 2px}
-.c-btn{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--text2); transition:.15s ease}
+.c-btn{width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--text2); flex:none; transition:.15s ease}
 .c-btn:hover{background:var(--hover); color:var(--text)}
-.model-pill{display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:600; color:var(--text2); border:1px solid var(--border); border-radius:999px; padding:5px 11px; margin-left:2px; transition:.15s ease}
+.model-pill{
+  display:inline-flex; align-items:center; gap:5px;
+  min-width:fit-content; white-space:nowrap; flex-shrink:0;
+  font-size:13px; font-weight:600; line-height:1.2; color:var(--text2);
+  border:1px solid var(--border); border-radius:999px; padding:5px 10px; margin-left:5px; transition:.15s ease;
+}
+.model-pill-ic{display:inline-flex; align-items:center; color:var(--text3); flex:none}
+.model-pill #chevIc{display:inline-flex; align-items:center; color:var(--text3); flex:none}
 .model-pill:hover{background:var(--hover); color:var(--text)}
-.bar-spacer{flex:1}
+.bar-spacer{flex:1; min-width:4px}
 @keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent)}100%{box-shadow:0 0 0 11px transparent}}
 .c-btn.listening{color:var(--accent-ink); animation:ring 1.3s ease-out infinite}
-.send{width:36px; height:36px; border-radius:50%; background:var(--accent); color:#FBF6EF; display:grid; place-items:center; transition:.15s ease}
+.send{width:36px; height:36px; border-radius:50%; background:var(--accent); color:#FBF6EF; display:grid; place-items:center; flex:none; transition:.15s ease}
 .send:hover{background:var(--accent-deep)}
 .hidden{display:none !important}
 .disclaimer{text-align:center; font-size:12px; color:var(--text3); margin-top:9px}
@@ -344,7 +351,6 @@ body.art-open main{margin-right:var(--artw)}
   #app.rail .sb-new{display:flex}
   #app.rail .sb-rail{display:none}
   .sb-x{display:grid; margin-left:auto}
-  .sb-new kbd{display:none}
   .chatcol{padding:20px 16px 190px}
   .msg.user{max-width:85%}
   .u-edit{display:none}
@@ -355,8 +361,12 @@ body.art-open main{margin-right:var(--artw)}
   .artifact{width:100%; max-width:100%}
   body.art-open main{margin-right:0}
   .tb-center{font-size:13px}
-  .model-pill span{display:none}
-  .model-pill{padding:5px 8px}
+  .model-pill{padding:5px 9px; font-size:12.5px; margin-left:4px; min-width:fit-content; white-space:nowrap}
+}
+@media (max-width:420px){
+  .composer-bar{gap:3px; padding:4px 4px 2px}
+  .c-btn,.send{width:32px; height:32px}
+  .model-pill{padding:4px 8px; gap:4px; margin-left:3px; font-size:12px}
 }
 /* ---------------- live video & voice calls ---------------- */
 .e-live-wrap{margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
@@ -668,7 +678,7 @@ body.art-open main{margin-right:var(--artw)}
       <span id="brandMark"></span><span class="word">Foodlens</span>
       <button class="sb-x tb-btn" id="btnCloseSb" aria-label="Close sidebar"></button>
     </div>
-    <button class="sb-new" id="btnNew"><span id="penIc"></span><span>New chat</span><kbd>⌘⇧O</kbd></button>
+    <button class="sb-new" id="btnNew"><span id="penIc" class="sb-new-ic" aria-hidden="true"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span><span>New chat</span></button>
     <div class="sb-search">
       <span id="searchIc"></span>
       <input id="sbSearch" placeholder="Search chats" aria-label="Search chats">
@@ -711,7 +721,7 @@ body.art-open main{margin-right:var(--artw)}
           <textarea id="input" rows="1" placeholder="Ask anything about food" aria-label="Message Foodlens"></textarea>
           <div class="composer-bar">
             <button class="c-btn" id="btnAttach" title="Attach" aria-label="Attach"></button>
-            <button class="model-pill" id="btnModel"><span id="modelName">Sense</span><span id="chevIc"></span></button>
+            <button class="model-pill" id="btnModel" type="button" aria-label="Switch model"><span class="model-pill-ic" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span><span id="modelName">Sense</span><span id="chevIc"></span></button>
             <div class="bar-spacer"></div>
             <button class="c-btn" id="btnVoiceCall" title="Voice call: Cook with me live" aria-label="Cook with me live voice call"></button>
             <button class="c-btn" id="btnVideoCall" title="Video call: Cook with me live" aria-label="Cook with me live video call"></button>
@@ -1373,7 +1383,7 @@ function renderSidebar(){
 
   const rail = $('#sbRail');
   rail.innerHTML =
-    `<button class="rail-btn" data-rail="new" title="New chat">${icon('pen')}</button>
+    `<button class="rail-btn" data-rail="new" title="New chat">${icon('hat')}</button>
      <button class="rail-btn" data-rail="search" title="Search chats">${icon('search')}</button>
      <div class="rail-sep"></div>` +
     store.chats.slice(0, 6).map(c =>
@@ -1856,7 +1866,6 @@ document.addEventListener('keydown', e => {
  $('#liveBrandMark').innerHTML = MARK(22);
  $('#vcBrandMark').innerHTML = MARK(22);
  $('#vcOrbMark').innerHTML = MARK(42);
- $('#penIc').innerHTML = icon('pen', 17);
  $('#searchIc').innerHTML = icon('search', 16);
  $('#gearIc').innerHTML = icon('gear', 17);
  $('#btnCloseSb').innerHTML = icon('x', 18);
