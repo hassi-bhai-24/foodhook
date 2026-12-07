@@ -203,26 +203,14 @@ main{flex:1; min-width:0; position:relative; display:flex; flex-direction:column
 .art-card:hover .a-open{color:var(--accent-ink)}
 
 /* ---------------- empty state ---------------- */
-.empty{margin:auto; text-align:center; padding:20px 0 30px; width:100%; max-width:620px}
+.empty{margin:auto; text-align:center; padding:20px 0; width:100%; max-width:620px}
 .e-mark{margin-bottom:22px}
 .steam path{animation:steam 2.7s ease-in-out infinite; transform-box:fill-box}
 .steam .s2{animation-delay:.45s} .steam .s3{animation-delay:.9s}
 @keyframes steam{0%{transform:translateY(3px); opacity:.15}50%{opacity:.85}100%{transform:translateY(-5px); opacity:0}}
 .e-title{font:550 clamp(30px,4.4vw,40px)/1.15 var(--serif); letter-spacing:-.015em}
 .e-title .e-accent{font-style:italic; color:var(--accent-ink)}
-.e-sub{color:var(--text2); font-size:15.5px; max-width:50ch; margin:13px auto 30px}
-.e-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left}
-.e-card{
-  padding:15px 16px; border:1px solid var(--border); border-radius:var(--r-card); text-align:left;
-  transition:.18s ease; display:block;
-}
-.e-card:hover{background:var(--surface); border-color:color-mix(in srgb, var(--accent) 38%, var(--border)); box-shadow:var(--shadow); transform:translateY(-2px)}
-.e-ic{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent) 11%, transparent)}
-.e-t{display:block; font-size:14.5px; font-weight:650; margin-top:11px}
-.e-d{display:block; font-size:13px; color:var(--text2); margin-top:2px; line-height:1.5}
-.e-chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px}
-.e-chip{border:1px solid var(--border); border-radius:999px; padding:7px 15px; font-size:13.5px; color:var(--text2); transition:.15s ease}
-.e-chip:hover{color:var(--text); background:var(--surface); border-color:color-mix(in srgb, var(--accent) 40%, var(--border))}
+.e-sub{color:var(--text2); font-size:15.5px; max-width:50ch; margin:13px auto 0}
 
 /* ---------------- composer ---------------- */
 .composer-zone{
@@ -355,8 +343,6 @@ body.art-open main{margin-right:var(--artw)}
   .msg.user{max-width:85%}
   .u-edit{display:none}
   .msg .actions{opacity:1}
-  .e-grid{display:flex; overflow-x:auto; gap:10px; text-align:left; padding-bottom:8px; margin:0 -16px; padding-left:16px; padding-right:16px; scroll-snap-type:x mandatory}
-  .e-card{min-width:216px; scroll-snap-align:start}
   .composer-zone{padding-left:12px; padding-right:12px}
   .artifact{width:100%; max-width:100%}
   body.art-open main{margin-right:0}
@@ -369,38 +355,6 @@ body.art-open main{margin-right:var(--artw)}
   .model-pill{padding:4px 8px; gap:4px; margin-left:3px; font-size:12px}
 }
 /* ---------------- live video & voice calls ---------------- */
-.e-live-wrap{margin-top:16px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px}
-.e-live-btn{
-  display:inline-flex; align-items:center; gap:12px; padding:12px 18px 12px 14px;
-  border-radius:16px; border:1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
-  background:color-mix(in srgb, var(--accent) 10%, var(--surface));
-  color:var(--text); box-shadow:var(--shadow); transition:.18s ease; text-align:left; min-height:62px;
-}
-.e-live-btn:hover{
-  background:color-mix(in srgb, var(--accent) 16%, var(--surface));
-  border-color:var(--accent); transform:translateY(-2px); box-shadow:var(--shadow-lg);
-}
-.e-live-btn.voice-home{
-  border-color:var(--border);
-  background:var(--surface);
-}
-.e-live-btn.voice-home:hover{
-  background:color-mix(in srgb, var(--accent) 8%, var(--surface));
-  border-color:color-mix(in srgb, var(--accent) 55%, var(--border));
-}
-.e-live-ic{
-  width:38px; height:38px; border-radius:12px; background:var(--accent); color:#FBF6EF;
-  display:grid; place-items:center; flex:none;
-}
-.e-live-btn.voice-home .e-live-ic{
-  background:color-mix(in srgb, var(--accent) 15%, var(--bg));
-  color:var(--accent-ink);
-  border:1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
-}
-.e-live-meta{display:flex; flex-direction:column; line-height:1.25}
-.e-live-title{font-size:15px; font-weight:650; color:var(--text); white-space:nowrap}
-.e-live-sub{font-size:12.5px; color:var(--accent-ink); font-weight:600; margin-top:2px}
-.e-live-btn.voice-home .e-live-sub{color:var(--text2); font-weight:500}
 
 .live-overlay{
   position:fixed; inset:0; z-index:85; background:var(--bg); color:var(--text);
@@ -721,7 +675,7 @@ body.art-open main{margin-right:var(--artw)}
           <textarea id="input" rows="1" placeholder="Ask anything about food" aria-label="Message Foodlens"></textarea>
           <div class="composer-bar">
             <button class="c-btn" id="btnAttach" title="Attach" aria-label="Attach"></button>
-            <button class="model-pill" id="btnModel" type="button" aria-label="Switch model"><span class="model-pill-ic" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span><span id="modelName">Sense</span><span id="chevIc"></span></button>
+            <button class="model-pill" id="btnModel" type="button" aria-label="Switch model"><span class="model-pill-ic" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span><span id="modelName">Chef Pro</span><span id="chevIc"></span></button>
             <div class="bar-spacer"></div>
             <button class="c-btn" id="btnVoiceCall" title="Voice call: Cook with me live" aria-label="Cook with me live voice call"></button>
             <button class="c-btn" id="btnVideoCall" title="Video call: Cook with me live" aria-label="Cook with me live video call"></button>
@@ -935,7 +889,7 @@ const isMobile = () => matchMedia('(max-width:768px)').matches;
 function seed(){
   const now = Date.now();
   return {
-    theme:'light', rail:false, model:'Sense', activeId:null,
+    theme:'light', rail:false, model:'Chef Pro', activeId:null,
     chats:[
       { id:uid(), title:'Is instant ramen healthy?', at:now, msgs:[
         { r:'u', t:'Is instant ramen healthy?' },
@@ -1454,22 +1408,6 @@ function greeting(){
   const h = new Date().getHours();
   return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
 }
-const CARDS = [
-  { icon:'hat', t:'Cook me dinner', d:'Build a recipe from what is already in your fridge',
-    p:'I have chicken thighs, lemons, garlic and rice. Make me a dinner recipe.' },
-  { icon:'phone', t:'Cook-along, live', d:'Step-by-step guidance, one move at a time',
-    p:'Cook risotto along with me, step by step. Ask me before each step.' },
-  { icon:'heart', t:'Is it healthy?', d:'Score any dish and fix its weak spots',
-    p:'Is a bowl of instant ramen healthy? Score it and tell me how to improve it.' },
-  { icon:'chart', t:'Full nutrition breakdown', d:'Macros, micros and what they do for you',
-    p:'Give me a full nutrition breakdown of 2 eggs, sourdough toast and half an avocado.' }
-];
-const CHIPS = [
-  { t:'Food for a 70-year-old', p:'What foods are best for a 70-year-old?' },
-  { t:'Is sushi OK for my 4-year-old?', p:'Is sushi okay for my 4-year-old?' },
-  { t:'High-protein week under $60', p:'Plan a high-protein week under $60' },
-  { t:'Gluten-free baking swaps', p:'What are the best gluten-free baking swaps?' }
-];
 function emptyState(){
   const d = document.createElement('div');
   d.className = 'empty';
@@ -1484,29 +1422,7 @@ function emptyState(){
       <path d="M35.5 59.5c0-6.2 4.6-10.8 10.8-10.8 0 6.2-4.6 10.8-10.8 10.8Z" fill="#FDFCF7" fill-opacity=".93"/>
     </svg>
     <h1 class="e-title">${greeting()}<span class="e-accent">, chef.</span></h1>
-    <p class="e-sub">Recipes, live cook-alongs, health checks, nutrition breakdowns, age-by-age eating — ask me anything about food.</p>
-    <div class="e-grid">${CARDS.map(c =>
-      `<button class="e-card" data-prompt="${esc(c.p)}"><span class="e-ic">${icon(c.icon)}</span><span class="e-t">${c.t}</span><span class="e-d">${c.d}</span></button>`
-    ).join('')}</div>
-    <div class="e-live-wrap">
-      <button class="e-live-btn voice-home" id="btnVoiceHome" type="button" data-act="startvoicecall" aria-label="Voice call: Cook with me live">
-        <span class="e-live-ic">${icon('phone', 20)}</span>
-        <span class="e-live-meta">
-          <span class="e-live-title">Voice call · Cook with me</span>
-          <span class="e-live-sub">Hands-free voice coaching · no camera needed</span>
-        </span>
-      </button>
-      <button class="e-live-btn" id="btnLiveHome" type="button" data-act="startlive" aria-label="Video call: Cook with me live">
-        <span class="e-live-ic">${icon('video', 20)}</span>
-        <span class="e-live-meta">
-          <span class="e-live-title">Video call · Cook with me</span>
-          <span class="e-live-sub">Real-time camera &amp; voice coaching</span>
-        </span>
-      </button>
-    </div>
-    <div class="e-chips">${CHIPS.map(c =>
-      `<button class="e-chip" data-prompt="${esc(c.p)}">${c.t}</button>`
-    ).join('')}</div>`;
+    <p class="e-sub">Recipes, live cook-alongs, health checks, nutrition breakdowns, age-by-age eating — ask me anything about food.</p>`;
   return d;
 }
 function userNode(m){
@@ -1554,7 +1470,7 @@ function renderChat(){
   const c = activeChat();
   $('#tbTitle').textContent = c ? c.title : 'Foodlens';
   col.innerHTML = '';
-  if(!c){ col.appendChild(emptyState()); return; }
+  if(!c){ col.appendChild(emptyState()); scroller.scrollTop = 0; stick = true; updateJump(); return; }
   c.msgs.forEach((m, i) => col.appendChild(m.r === 'u' ? userNode(m) : assistantNode(m, i)));
   requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; stick = true; updateJump(); });
 }
