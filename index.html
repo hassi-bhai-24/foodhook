@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Foodlens — everything about food, answered</title>
-<meta name="description" content="FOODLENS — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.">
-<meta property="og:title" content="Foodlens — everything about food, answered">
-<meta property="og:description" content="FOODLENS — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.">
+<title>Food Hook — Food-Only AI Chatbot</title>
+<meta name="description" content="Food Hook is a free food-only AI chatbot. Ask about any food, read ingredients from a photo, get recipes and nutrition guidance, and cook along live with voice or video.">
+<meta property="og:title" content="Food Hook — Food-Only AI Chatbot">
+<meta property="og:description" content="Food Hook is a free food-only AI chatbot. Ask about any food, read ingredients from a photo, get recipes and nutrition guidance, and cook along live with voice or video.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://food-hook.ai.studio/">
+<meta name="google-site-verification" content="DyYfiFWpXV32CMWDa6S9hNejOBVd5zf8AQuKDWZY0Zg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23D97757'/%3E%3Cpath d='M8 16c0-4.4 3.2-7.6 7.6-7.6 0 4.4-3.2 7.6-7.6 7.6Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -695,7 +698,7 @@ body.art-open .artifact{transform:translateX(0)}
 
   <aside class="sidebar" id="sidebar" aria-label="Chat history">
     <div class="sb-brand">
-      <span id="brandMark"></span><span class="word">Foodlens</span>
+      <span id="brandMark"></span><span class="word">Food Hook</span>
       <button class="sb-x tb-btn" id="btnCloseSb" aria-label="Close sidebar"></button>
     </div>
     <button class="sb-new" id="btnNew"><span id="penIc" class="sb-new-ic" aria-hidden="true"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg></span><span>New chat</span></button>
@@ -718,7 +721,7 @@ body.art-open .artifact{transform:translateX(0)}
   <main>
     <header class="topbar">
       <button class="tb-btn" id="btnSidebar" title="Toggle sidebar" aria-label="Toggle sidebar"></button>
-      <div class="tb-center" id="tbTitle">Foodlens</div>
+      <div class="tb-center" id="tbTitle">Food Hook</div>
       <div class="tb-right">
         <button class="tb-btn" id="btnTheme" title="Toggle theme" aria-label="Toggle theme"></button>
         <button class="tb-btn" id="btnShare" title="Share chat" aria-label="Share chat"></button>
@@ -738,7 +741,7 @@ body.art-open .artifact{transform:translateX(0)}
         </div>
         <div class="composer" id="composer">
           <div class="attach-row" id="attachRow"></div>
-          <textarea id="input" rows="1" placeholder="Ask anything about food" aria-label="Message Foodlens"></textarea>
+          <textarea id="input" rows="1" placeholder="Ask Food Hook anything about food" aria-label="Message Food Hook"></textarea>
           <div class="composer-bar">
             <div class="bar-left">
               <button class="c-btn" id="btnAttach" title="Attach" aria-label="Attach"></button>
@@ -753,7 +756,7 @@ body.art-open .artifact{transform:translateX(0)}
             </div>
           </div>
         </div>
-        <p class="disclaimer">Foodlens can make mistakes. For medical diets, check with a professional.</p>
+        <p class="disclaimer">Food Hook can make mistakes. For medical diets, check with a professional.</p>
       </div>
     </div>
   </main>
@@ -817,7 +820,7 @@ body.art-open .artifact{transform:translateX(0)}
       </div>
       <div class="live-err hidden" id="liveErrorBox" role="alert"></div>
       <div class="live-transcript" id="liveTranscript">
-        <div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Foodlens will guide you by voice.</div>
+        <div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Food Hook will guide you by voice.</div>
       </div>
     </div>
   </div>
@@ -864,7 +867,7 @@ body.art-open .artifact{transform:translateX(0)}
         </div>
         <div>
           <h2 class="vc-headline" id="vcHeadline">Connecting your voice call…</h2>
-          <p class="vc-subline" id="vcSubline">No camera needed — talk naturally and Foodlens guides you step by step.</p>
+          <p class="vc-subline" id="vcSubline">No camera needed — talk naturally and Food Hook guides you step by step.</p>
         </div>
         <div class="vc-prompts" id="vcPrompts">
           <button class="vc-prompt-btn" type="button" data-vc-prompt="Let's cook step by step. Guide me from step 1.">Start step-by-step</button>
@@ -884,7 +887,7 @@ body.art-open .artifact{transform:translateX(0)}
         <button class="vc-err-retry" id="vcRetryBtn" type="button">Retry mic</button>
       </div>
       <div class="live-transcript vc-transcript" id="vcTranscript">
-        <div class="live-t-empty">Speak into your microphone or type a message below — Foodlens replies by voice in real time.</div>
+        <div class="live-t-empty">Speak into your microphone or type a message below — Food Hook replies by voice in real time.</div>
       </div>
       <form class="vc-text-form" id="vcTextForm">
         <input class="vc-text-input" id="vcTextInput" type="text" maxlength="500" placeholder="Type a cooking question or step…" aria-label="Send a text message in voice call" autocomplete="off">
@@ -951,8 +954,8 @@ const MARK = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="non
 /* ================= state & persistence ================= */
 const KEY = 'foodlens.v1';
 const DAY = 86400000;
-let store, streaming = false, streamTimer = null, abortFlag = false, stick = true;
-let pendAtts = [], listening = false, micT = null, fallbackIdx = 0, artCur = null;
+let store, streaming = false, abortFlag = false, stick = true;
+let pendAtts = [], artCur = null;
 const cook = { active:false, step:0 };
 const isMobile = () => matchMedia('(max-width:767px)').matches;
 
@@ -987,261 +990,6 @@ store = load();
 document.documentElement.dataset.theme = store.theme;
 if(store.rail) $('#app').classList.add('rail');
 
-/* ================= knowledge base (mock brain) ================= */
-const RECIPE_MD = `## Lemon-garlic chicken thighs over herbed rice
-
-A one-pan dinner that reads fancy but behaves weeknight — bright, garlicky, and on the table in about 40 minutes.
-
-**Serves** 2 · **Time** 40 min · **Difficulty** Easy
-
-### Ingredients
-| Item | Amount | Note |
-|---|---|---|
-| Chicken thighs, bone-in | 4 | skin on |
-| Lemons | 2 | 1 zested, 1 in wedges |
-| Garlic | 5 cloves | smashed |
-| Long-grain rice | 200 g | rinsed |
-| Chicken stock | 400 ml | warm |
-| Butter | 30 g | cold |
-| Parsley & dill | a handful | chopped |
-
-### Method
-1. **Sear** — Pat the thighs dry, season generously. Skin-side down in a *cold* pan, then medium heat for 8–10 minutes until deeply golden. Flip for 2 minutes, then set aside.
-2. **Build** — Garlic and lemon zest into the renderings, 60 seconds. Add the rice and toast it for 2 minutes.
-3. **Simmer** — Warm stock in, scrape up the fond, nestle the thighs on top. Lid on, lowest heat, 18 minutes. No peeking.
-4. **Finish** — Rest 5 minutes off the heat. Stir cold butter and herbs through the rice, shower everything with lemon.
-
-### Chef's notes
-- The cold-pan start renders fat gradually — no splatter, crisper skin.
-- If your lid isn't tight, cover with foil first.
-- Swap rice for orzo: same method, 12-minute simmer, plus 100 ml stock.`;
-
-const HEALTH_MD = `## Health check: instant ramen (1 pack, prepared)
-
-**Verdict: 4/10** — fine occasionally, rough as a habit.
-
-| Metric | Amount | Read |
-|---|---|---|
-| Calories | ~380 kcal | reasonable |
-| Sodium | ~1,760 mg | 73% of your day |
-| Saturated fat | ~7 g | high |
-| Fiber | ~2 g | very low |
-| Protein | ~10 g | thin |
-
-### What drags it down
-- **Sodium** is the headline problem — one pack is most of your daily budget.
-- **Refined noodles** spike blood sugar fast, with almost no fiber to slow it.
-- **Near-zero micronutrients** — no real vegetables anywhere in the bowl.
-
-### The 10-minute rescue
-1. Use **half the seasoning packet**; add garlic, chili and a splash of rice vinegar instead.
-2. Drop in an **egg** during the last minute — protein jumps to 18 g.
-3. **A fist of greens** — spinach, bok choy or frozen peas go straight into the pot.
-4. Finish with **scallions and sesame** for flavor that costs no sodium.
-
-With those four moves it becomes a **7/10** — a legitimately decent meal.`;
-
-const NUTRITION_MD = `## Nutrition breakdown: 2 eggs, sourdough toast, ½ avocado
-
-**Totals: ~455 kcal** — a genuinely solid breakfast.
-
-| Nutrient | Amount | % daily |
-|---|---|---|
-| Protein | 21 g | 42% |
-| Carbohydrates | 34 g | 13% |
-| — of which fiber | 9 g | 32% |
-| Fat | 27 g | 41% |
-| — saturated | 6 g | 30% |
-| Sodium | 480 mg | 20% |
-
-### Micronutrient standouts
-- **Choline** (eggs) — ~70% of daily intake; brain and liver function.
-- **Folate & potassium** (avocado) — ~40% and 21%.
-- **B12 & selenium** (eggs) — roughly 30% each.
-- **Vitamin E** (avocado) — ~25%.
-
-### Honest read
-- Excellent **satiety profile** — fiber, fat and protein will hold you 4–5 hours.
-- Watch the **saturated fat** if this is your daily order; skip butter on the toast.
-- **Who it suits:** most adults, teens, endurance training days. Softer for **toddlers** — cut the toast in strips, go light on salt.
-
-Ask me to scale this for your weight, age or goals.`;
-
-const AGE_MD = `## Food fit by age: the short version
-
-Nutrition needs shift more with age than most people realize. Quick map:
-
-| Age | Priorities | Watch out for |
-|---|---|---|
-| 6–12 months | Iron, texture exposure | Honey, whole nuts, added salt |
-| 1–3 years | Fat for brain growth, whole milk | Choking hazards, sugar drift |
-| 4–12 years | Routine, calcium, play-fueled appetite | Grazing on snack food |
-| Teens | Iron (especially girls), calcium, protein | Energy drinks, skipped meals |
-| 20–50 years | Fiber, protein spread, omega-3 | Alcohol, late-night eating |
-| 50+ | Protein leverage, B12, vitamin D | Muscle loss, fading appetite |
-| Pregnancy | Folate, iron, iodine | Raw fish, unpasteurized, high-mercury fish |
-
-### Three rules that beat every table
-1. **Protein at every meal** matters more after 50 than at 25 — same body, worse recycling.
-2. **Texture variety before 12 months** lowers picky-eating risk more than any trick applied later.
-3. **Hydration declines with age** because thirst signaling dulls — schedule water, don't wait for it.
-
-Tell me an age and a food — "is sushi okay for my 4-year-old?" — and I'll get specific.`;
-
-const FALLBACK = [
-`## Everything food — that's the whole brief
-
-Point me at whatever's in front of you:
-
-- **Recipes** — build dinner from what's already in your fridge
-- **Cook-alongs** — I guide, you cook, one step at a time
-- **Health checks** — score a dish, then fix its weak spots
-- **Nutrition** — macros and micros, scaled to real portions
-- **Age-specific eating** — first solids to eating well at 80
-
-Or throw something narrower at me:
-
-\`\`\`text
-"plan a high-protein week under $60"
-"is my toddler's lunch balanced?"
-"convert this cake recipe to gluten-free"
-"what should I eat before a 10K?"
-\`\`\`
-
-Where do we start?`,
-`## Happy to dig into that
-
-A few things I'm particularly good at, in case they're useful:
-
-1. **Reinventing leftovers** — tell me what's in the fridge
-2. **Live cook-alongs** — say "cook risotto with me" and I'll pace you through it
-3. **Decoding labels** — attach a photo of any nutrition label
-4. **Age-fit food calls** — "is this okay for a 2-year-old?"
-
-Give me an ingredient, a dish or a goal, and I'll take it from there.`];
-
-const HELP_MD = `### Quick fixes
-- **Rice catching on the bottom?** Heat down a notch, splash of stock, scrape gently — recovered.
-- **Too thick?** Stock, a ladle at a time. Risotto forgives thickness easily.
-- **Too loose?** Keep stirring off the heat for 2 minutes — it tightens fast.
-- **No wine?** Skip it; add ½ tbsp lemon juice with the first ladle of stock instead.
-
-Say **next** whenever you're ready to move on.`;
-
-const CLOSE_MD = `### Service notes
-
-- Serve **immediately** — risotto waits for no one, and it tightens as it sits.
-- A spoon of good olive oil and grated lemon zest over the top never hurt anyone.
-- Fill the pot with water **now**, before the starch sets. Future you says thanks.
-
-What's next on the menu?`;
-
-const COOK_STEPS = [
-`## Cook-along: risotto alla milanese
-
-We'll take this one step at a time — I'll wait for you. Type **next** when ready to move on, or **help** if anything looks wrong.
-
-### Step 1 — Mise en place (5 min)
-- 320 g **carnaroli or arborio** rice
-- 1.2 L **stock** (chicken or veg), at a bare simmer in a pot beside you
-- 1 onion, finely diced · 3 cloves garlic
-- 120 ml **dry white wine**
-- 90 g cold butter · 80 g **parmigiano**, grated
-- Saffron pinch in 50 ml warm stock (optional, but worth it)
-
-Get everything measured *before* the stove goes on — risotto waits for no one.
-
-Say **next** when your station is set.`,
-`### Step 2 — The soffritto (5 min)
-
-Medium heat, generous olive oil. Onion and a pinch of salt — sweat until **translucent and sweet, no color**. You're building the flavor floor.
-
-If it browns, lower the heat and carry on — small drama, no rescue needed.
-
-Say **next** when the onion turns glassy.`,
-`### Step 3 — Toast the rice (2 min)
-
-Rice in. Stir constantly — each grain should come out **pearl-edged and hot**, about 90 seconds. You'll smell it turn from raw starch to toasted.
-
-Then garlic, 30 seconds. Don't let it color.
-
-Say **next** when your kitchen smells like a risoteria.`,
-`### Step 4 — Deglaze (2 min)
-
-Wine in, all at once. Stir until the pan is **nearly dry** — the alcohol boils off, the acidity stays.
-
-Ladle 1 of stock next. From here the rhythm is: **stir, wait for absorption, add a ladle.** Gentle heat, patient hands.
-
-Say **next** after your first two ladles are absorbed.`,
-`### Step 5 — The 16-minute stir
-
-Keep the rhythm: ladle, stir, absorb, repeat. The rice should always be **wet but never soupy**.
-
-Start tasting at minute 14. You're chasing **al dente with a creamy flow** — the *all'onda* wave when the pot tilts.
-
-Say **next** when it's two minutes from done — still a firm chalk line in the center of a grain.`,
-`### Step 6 — Mantecatura (the important one)
-
-**Off the heat entirely.** Cold butter and parmigiano in, then beat it hard with a wooden spoon for a full minute — this is what makes it glossy and luxuriant. Loosen with a final ladle; it should **spread slowly on a plate**.
-
-Rest 2 minutes. Plate flat, more parm, black pepper, saffron threads if you splurged.
-
-**That's it — you just made proper risotto.** How's the texture?`];
-
-const ARTIFACTS = {
-  recipe:{ kind:'Recipe', title:'Lemon-garlic chicken thighs', md:RECIPE_MD },
-  risotto:{ kind:'Recipe', title:'Risotto alla Milanese', md:
-`# Risotto alla Milanese
-Serves 4 · 45 min · Medium difficulty
-
-## Ingredients
-| Item | Amount |
-|---|---|
-| Carnaroli or arborio rice | 320 g |
-| Chicken or vegetable stock | 1.2 L |
-| Dry white wine | 120 ml |
-| Onion | 1, finely diced |
-| Garlic | 3 cloves |
-| Butter, cold | 90 g |
-| Parmigiano Reggiano | 80 g, grated |
-| Saffron (optional) | 1 pinch |
-
-## Method
-1. Sweat the onion in olive oil until translucent, no color.
-2. Toast the rice 90 seconds; add garlic for the last 30.
-3. Deglaze with wine; reduce until nearly dry.
-4. Add stock one ladle at a time, stirring, about 16 minutes.
-5. Off heat: beat in cold butter and parmigiano for 1 minute.
-6. Rest 2 minutes; serve flat on warm plates.
-
-*The risotto is finished when it waves — all'onda — slowly across the plate.*` }
-};
-
-/* ================= mock brain ================= */
-function cookNext(){
-  if(cook.step < COOK_STEPS.length){
-    const s = COOK_STEPS[cook.step++];
-    const last = cook.step === COOK_STEPS.length;
-    return { text:s, artifact: last ? ARTIFACTS.risotto : null };
-  }
-  cook.active = false; updateCookPill();
-  return { text: CLOSE_MD };
-}
-function brain(text, opts = {}){
-  const t = text.toLowerCase().trim();
-  if(cook.active && /^(next|done|continue|ready)( step)?[\s!.]*$/.test(t)) return cookNext();
-  if(cook.active && /help|stuck|burn|wrong|too (thick|thin|loose|dry)/.test(t)) return { text: HELP_MD };
-  if(/cook.?along|step.?by.?step|guide me|risotto|live cook|on call/.test(t)){
-    cook.active = true; cook.step = 0; updateCookPill();
-    return cookNext();
-  }
-  if(/nutrition|calorie|macro|breakdown/.test(t)) return { text: NUTRITION_MD };
-  if(/health|score|ramen|junk|good for me|bad for me/.test(t)) return { text: HEALTH_MD };
-  if(/year.?old|\bkids?\b|child|toddler|baby|pregnan|elder|senior|\bteens?\b|\bage\b|diabet/.test(t)) return { text: AGE_MD };
-  if(/recipe|cook me|what can i (make|cook)|dinner|chicken|pasta|bake|ingredient/.test(t)) return { text: RECIPE_MD, artifact: ARTIFACTS.recipe };
-  const v = opts.regen ? (fallbackIdx + 1) : fallbackIdx++;
-  return { text: FALLBACK[v % 2] };
-}
 
 /* ================= markdown renderer ================= */
 function inlineMd(s){
@@ -1442,7 +1190,7 @@ function renderSidebarSafe(){ renderSidebar(); }
 function rowMenu(anchor, c){
   openPop(anchor, [
     { icon:'pen', label:'Rename', fn:() => startRename(c.id) },
-    { icon:'share', label:'Share', fn:() => copyText('https://foodlens.app/c/' + c.id, 'Chat link copied') },
+    { icon:'share', label:'Share', fn:() => shareChatLink(c) },
     { icon:'trash', label:'Delete', danger:true, fn:() =>
       confirmModal('Delete chat?', `"${c.title}" will be permanently removed.`, 'Delete', () => deleteChat(c.id)) }
   ], 'right');
@@ -1538,21 +1286,29 @@ function artifactCard(a, idx){
 function renderChat(){
   closeArtifact();
   const c = activeChat();
-  $('#tbTitle').textContent = c ? c.title : 'Foodlens';
+  $('#tbTitle').textContent = c ? c.title : 'Food Hook';
   col.innerHTML = '';
   if(!c){ col.appendChild(emptyState()); scroller.scrollTop = 0; stick = true; updateJump(); return; }
   c.msgs.forEach((m, i) => col.appendChild(m.r === 'u' ? userNode(m) : assistantNode(m, i)));
   requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; stick = true; updateJump(); });
 }
+function syncChatUrl(id){
+  try{
+    const nextPath = id ? '/c/' + encodeURIComponent(id) : '/';
+    if(location.pathname !== nextPath) history.replaceState(null, '', nextPath);
+  }catch(e){}
+}
 function switchChat(id){
-  if(streaming) abortFlag = true;
+  if(streaming){ abortFlag = true; try{ FL?.abort && FL.abort.abort(); }catch(e){} }
   store.activeId = id; cook.active = false; cook.step = 0; updateCookPill();
+  syncChatUrl(id);
   save(); renderSidebarSafe(); renderChat();
   if(isMobile()) closeDrawer();
 }
 function newChat(){
-  if(streaming) abortFlag = true;
+  if(streaming){ abortFlag = true; try{ FL?.abort && FL.abort.abort(); }catch(e){} }
   store.activeId = null; cook.active = false; cook.step = 0; updateCookPill();
+  syncChatUrl(null);
   save(); renderSidebarSafe(); renderChat();
   $('#input').focus();
   if(isMobile()) closeDrawer();
@@ -1570,6 +1326,12 @@ col.addEventListener('click', e => {
   if(act === 'codecopy'){ copyText(decodeURIComponent(btn.dataset.copy), 'Code copied'); return; }
   const c = activeChat(); if(!c) return;
   const msgEl = btn.closest('.msg');
+  const isEphemeral = msgEl?.dataset.ephemeral === '1';
+  if(act === 'regen'){ regenerate(c, msgEl); return; }
+  if(isEphemeral){
+    if(act === 'copy'){ copyText(msgEl.querySelector('.msg-body')?.textContent || '', 'Message copied'); }
+    return;
+  }
   const idx = msgEl ? +msgEl.dataset.i : -1;
   const m = c.msgs[idx];
   if(act === 'openart'){ if(m?.art) openArtifact(m.art); return; }
@@ -1582,20 +1344,8 @@ col.addEventListener('click', e => {
     btn.classList.toggle('on');
     if(btn.classList.contains('on')) toast(act === 'up' ? 'Thanks for the feedback' : 'Noted — I will do better');
   }
-  else if(act === 'regen'){ regenerate(c, msgEl); }
 });
-function regenerate(c, msgEl){
-  if(streaming) return;
-  let ui = c.msgs.length - 1;
-  while(ui >= 0 && c.msgs[ui].r !== 'u') ui--;
-  if(ui < 0) return;
-  const prev = c.msgs[ui].t;
-  if(cook.active && /^(next|done|continue|ready)[\s!.]*$/i.test(prev.trim())) cook.step = Math.max(0, cook.step - 1);
-  c.msgs.pop(); msgEl.remove(); save();
-  streamReply(c, brain(prev, { regen:true }));
-}
 
-/* ================= streaming engine ================= */
 function scrollBottom(force){
   if(force) stick = true;
   if(stick) scroller.scrollTop = scroller.scrollHeight;
@@ -1611,52 +1361,6 @@ function updateCookPill(){
   if(cook.active) $('#spLabel').textContent = `Cook-along · step ${cook.step + 1} · say "next"`;
 }
  $('#spEnd').onclick = () => { cook.active = false; updateCookPill(); toast('Cook-along ended'); };
-
-function streamReply(chat, reply){
-  setStreaming(true);
-  abortFlag = false;
-  const think = document.createElement('div');
-  think.className = 'msg assistant';
-  think.innerHTML = `<span class="av">${MARK(28)}</span><div class="msg-main"><div class="thinking"><span></span><span></span><span></span></div></div>`;
-  col.appendChild(think);
-  stick = true; scrollBottom(true);
-
-  setTimeout(() => {
-    think.remove();
-    const node = assistantNode({ t:'', r:'a' }, chat.msgs.length, true);
-    col.appendChild(node);
-    const body = node.querySelector('.msg-body');
-    const words = reply.text.match(/\S+\s*/g) || [reply.text];
-    let buf = '', wi = 0, done = false;
-
-    function paint(){
-      body.innerHTML = renderMd(buf);
-      const last = body.lastElementChild;
-      const c = document.createElement('span'); c.className = 'cursor';
-      (last && !['HR'].includes(last.tagName) ? last : body).appendChild(c);
-      scrollBottom();
-    }
-    function finish(complete){
-      if(done) return;
-      done = true; clearTimeout(streamTimer);
-      body.innerHTML = renderMd(complete ? reply.text : buf.trim());
-      if(complete && reply.artifact) body.appendChild(artifactCard(reply.artifact, chat.msgs.length));
-      node.classList.remove('streaming');
-      chat.msgs.push({ r:'a', t: complete ? reply.text : buf.trim(), ...(complete && reply.artifact ? { art: reply.artifact } : {}) });
-      save(); setStreaming(false); updateSend();
-      scrollBottom();
-    }
-    function tick(){
-      if(abortFlag){ finish(false); return; }
-      const n = 2 + Math.floor(Math.random() * 2);
-      for(let k = 0; k < n && wi < words.length; k++) buf += words[wi++];
-      paint();
-      if(wi < words.length) streamTimer = setTimeout(tick, 26 + Math.random() * 42);
-      else finish(true);
-    }
-    tick();
-  }, 650 + Math.random() * 650);
-}
 
 /* ================= composer ================= */
 const input = $('#input');
@@ -1675,27 +1379,6 @@ input.addEventListener('input', () => { autoGrow(); updateSend(); });
 input.addEventListener('keydown', e => {
   if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); }
 });
- $('#btnSend').onclick = send;
- $('#btnStop').onclick = () => { abortFlag = true; };
-
-function send(){
-  const t = input.value.trim();
-  if(!t || streaming) return;
-  let c = activeChat();
-  if(!c){
-    c = { id:uid(), title: t.length > 44 ? t.slice(0, 44).trimEnd() + '…' : t, at: Date.now(), msgs: [] };
-    store.chats.unshift(c); store.activeId = c.id;
-  }
-  const att = pendAtts.slice(); pendAtts = []; renderAttach();
-  c.msgs.push({ r:'u', t, ...(att.length ? { att } : {}) });
-  if(col.querySelector('.empty')) col.innerHTML = '';
-  col.appendChild(userNode({ r:'u', t, att }));
-  input.value = ''; autoGrow(); updateSend();
-  $('#tbTitle').textContent = c.title;
-  save(); renderSidebarSafe();
-  stick = true; scrollBottom(true);
-  streamReply(c, brain(t));
-}
 
 /* attachments */
 function renderAttach(){
@@ -1707,29 +1390,6 @@ function renderAttach(){
   const b = e.target.closest('[data-rm]');
   if(b){ pendAtts.splice(+b.dataset.rm, 1); renderAttach(); }
 });
- $('#btnAttach').onclick = () => openPop($('#btnAttach'), [
-  { icon:'image', label:'Photo of a dish', sub:'Identify ingredients, estimate portions', fn:() => { pendAtts.push('dish-photo.jpg'); renderAttach(); input.focus(); } },
-  { icon:'eye', label:'Nutrition label scan', sub:'Decode a label in seconds', fn:() => { pendAtts.push('label-scan.jpg'); renderAttach(); input.focus(); } },
-  { icon:'file', label:'Recipe document', sub:'PDF, photo or scan', fn:() => { pendAtts.push('my-recipe.pdf'); renderAttach(); input.focus(); } }
-]);
-
-/* mic (visual demo state) */
-function stopMic(done){
-  clearTimeout(micT); listening = false;
-  $('#btnMic').classList.remove('listening');
-  input.placeholder = 'Ask anything about food';
-  if(done){
-    input.value = 'What can I cook with chickpeas, spinach and coconut milk?';
-    autoGrow(); updateSend(); input.focus();
-  }
-}
- $('#btnMic').onclick = () => {
-  if(listening){ stopMic(false); return; }
-  listening = true;
-  $('#btnMic').classList.add('listening');
-  input.placeholder = 'Listening…';
-  micT = setTimeout(() => stopMic(true), 2600);
-};
 
 /* model picker */
 const MODELS = [
@@ -1739,8 +1399,8 @@ const MODELS = [
 ];
  $('#btnModel').onclick = () => openPop($('#btnModel'),
   MODELS.map(m => ({
-    icon:m.icon, label:'Foodlens ' + m.name, sub:m.sub, check: store.model === m.name,
-    fn:() => { store.model = m.name; $('#modelName').textContent = m.name; save(); toast('Switched to Foodlens ' + m.name); }
+    icon:m.icon, label:'Food Hook ' + m.name, sub:m.sub, check: store.model === m.name,
+    fn:() => { store.model = m.name; $('#modelName').textContent = m.name; save(); toast('Switched to Food Hook ' + m.name); }
   }))
 );
  $('#modelName').textContent = store.model;
@@ -1784,11 +1444,33 @@ function setTab(t){
   $('#btnTheme').innerHTML = icon(store.theme === 'light' ? 'moon' : 'sun');
   save();
 };
- $('#btnShare').onclick = () => {
-  const c = activeChat();
+function publishedOrigin(){
+  const h = location.hostname;
+  if(h && h !== 'localhost' && h !== '127.0.0.1' && !h.startsWith('ais-dev-')){
+    return location.origin;
+  }
+  return 'https://food-hook.ai.studio';
+}
+function shareChatLink(c){
   if(!c){ toast('Nothing to share yet'); return; }
-  copyText('https://foodlens.app/c/' + c.id, 'Chat link copied');
-};
+  copyText(publishedOrigin() + '/c/' + encodeURIComponent(c.id), 'Chat link copied');
+  try{
+    fetch('/api/history/' + encodeURIComponent(c.id) + '/share', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sessionId: FL.sid,
+        chat: {
+          id: c.id,
+          title: c.title,
+          updatedAt: c.at,
+          messages: c.msgs.filter(m => m.t).map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t }))
+        }
+      })
+    }).catch(() => {});
+  }catch(e){}
+}
+ $('#btnShare').onclick = () => shareChatLink(activeChat());
 function openSettings(){
   openPop($('#btnSettings'), [
     { icon:'sun', label:'Light theme', check: store.theme === 'light', fn:() => { store.theme = 'light'; document.documentElement.dataset.theme = 'light'; $('#btnTheme').innerHTML = icon('moon'); save(); } },
@@ -1796,7 +1478,7 @@ function openSettings(){
     { icon:'file', label:'Export chat history', sub:'Download as .json', fn:() => {
         const blob = new Blob([JSON.stringify(store.chats, null, 2)], { type:'application/json' });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'foodlens-chats.json'; a.click();
+        a.href = URL.createObjectURL(blob); a.download = 'food-hook-chats.json'; a.click();
         URL.revokeObjectURL(a.href);
         toast('Chat history exported');
       } },
@@ -1887,8 +1569,7 @@ updateSend();
 input.focus();
 
 /* ================================================================
-   BACKEND WIRING — replaces the mock brain with the real API.
-   Overrides demo logic below. No markup or style changes.
+   BACKEND WIRING — real Groq / Gemini Live API
    ================================================================ */
 const FL = {
   sid: (() => {
@@ -1896,7 +1577,7 @@ const FL = {
     if (!s) { s = crypto.randomUUID ? crypto.randomUUID() : 'g-' + uid(); localStorage.setItem('fl.sid', s); }
     return s;
   })(),
-  files: [], pendingImage: null, voice: false, user: null, abort: null, audio: null, rec: null
+  files: [], pendingImage: null, voice: false, user: null, abort: null, audio: null, rec: null, oauthOrigin: null
 };
 
 /* ---- history sync: server = cross-device copy, localStorage = cache ---- */
@@ -1973,7 +1654,12 @@ function authPop(anchor) {
               toast(j.error || 'Google login is not set up yet.');
               return;
             }
-            const popup = window.open(j.url, 'foodlens_oauth', 'width=520,height=640');
+            try {
+              const authUrl = new URL(j.url);
+              const redir = authUrl.searchParams.get('redirect_uri');
+              if (redir) FL.oauthOrigin = new URL(redir).origin;
+            } catch (e) {}
+            const popup = window.open(j.url, 'foodhook_oauth', 'width=520,height=640');
             if (!popup) {
               toast('Please allow popups to sign in with Google.');
             }
@@ -1985,7 +1671,7 @@ function authPop(anchor) {
   }
 }
 window.addEventListener('message', e => {
-  if (!e.origin.endsWith('.run.app') && !e.origin.includes('localhost') && e.origin !== location.origin) return;
+  if (e.origin !== location.origin && (!FL.oauthOrigin || e.origin !== FL.oauthOrigin)) return;
   if (e.data && e.data.type === 'OAUTH_AUTH_SUCCESS') {
     loadSession();
     toast('Signed in with Google');
@@ -2029,7 +1715,7 @@ async function speak(text, userText) {
     FL.rec.onstop = async () => {
       stream.getTracks().forEach(t => t.stop());
       $('#btnMic').classList.remove('listening');
-      input.placeholder = 'Ask anything about food';
+      input.placeholder = 'Ask Food Hook anything about food';
       const blob = new Blob(chunks, { type: FL.rec.mimeType || 'audio/webm' });
       if (blob.size < 2000) { toast('Speak a little longer, then tap the mic again'); return; }
       toast('Transcribing…');
@@ -2052,12 +1738,29 @@ async function speak(text, userText) {
   }).catch(() => toast('Microphone permission denied'));
 };
 
-/* ---- overrides: everything below replaces demo behaviour ---- */
+/* ---- persistence & real API handlers ---- */
+function safePersistStore() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(store));
+  } catch (e) {
+    try {
+      const compact = {
+        ...store,
+        chats: store.chats.map(c => ({
+          ...c,
+          msgs: c.msgs.map(({ img, ...rest }) => rest)
+        }))
+      };
+      localStorage.setItem(KEY, JSON.stringify(compact));
+    } catch (e2) {}
+  }
+}
 const _save = save, _deleteChat = deleteChat, _renderAttach = renderAttach;
-save = function() { _save(); scheduleSync(); };
+save = function() { safePersistStore(); scheduleSync(); };
 renderAttach = function() { _renderAttach(); if (!pendAtts.length) FL.files = []; };
 deleteChat = function(id) {
   _deleteChat(id);
+  if (store.activeId === null) syncChatUrl(null);
   fetch('/api/history/' + encodeURIComponent(id) + '?sessionId=' + encodeURIComponent(FL.sid), { method: 'DELETE' }).catch(() => {});
 };
 
@@ -2072,6 +1775,20 @@ function stripArtifactTags(raw) {
     text = (text.slice(0, am.index) + text.slice(am.index + am[0].length)).trim();
   }
   return { text, artifact };
+}
+
+function renderEphemeralError(ensureNode, getNode, getBody, msg) {
+  ensureNode();
+  const node = getNode();
+  const body = getBody();
+  body.innerHTML = renderMd(msg);
+  node.classList.remove('streaming');
+  node.dataset.ephemeral = '1';
+  node.querySelectorAll('[data-act="up"], [data-act="down"], [data-act="share"]').forEach(el => {
+    el.style.display = 'none';
+  });
+  const regenBtn = node.querySelector('[data-act="regen"]');
+  if (regenBtn) regenBtn.style.display = 'grid';
 }
 
 /* streamChat → POST /api/chat, renders live SSE tokens word-by-word with Stop abort */
@@ -2182,12 +1899,12 @@ async function streamChat(c, userText) {
       save();
       if (voice && !abortFlag) speak(finalText, userText);
     } else if (!abortFlag) {
-      const emptyMsg = "I didn't catch a reply from the kitchen — please try sending that again.";
-      ensureNode();
-      body.innerHTML = renderMd(emptyMsg);
-      node.classList.remove('streaming');
-      c.msgs.push({ r: 'a', t: emptyMsg });
-      save();
+      renderEphemeralError(
+        ensureNode,
+        () => node,
+        () => body,
+        "I didn't catch a reply from the kitchen — please try sending that again."
+      );
     } else {
       think.remove();
       if (node) node.remove();
@@ -2211,11 +1928,7 @@ async function streamChat(c, userText) {
       const errMsg = isNetwork
         ? "I can't reach the kitchen right now — check your connection and try again"
         : ((e && e.message) || 'Something went wrong. Please try again.');
-      ensureNode();
-      body.innerHTML = renderMd(errMsg);
-      node.classList.remove('streaming');
-      c.msgs.push({ r: 'a', t: errMsg });
-      save();
+      renderEphemeralError(ensureNode, () => node, () => body, errMsg);
     }
   } finally {
     setStreaming(false);
@@ -2224,18 +1937,19 @@ async function streamChat(c, userText) {
   }
 }
 
-send = function() {
+function send() {
   const t = input.value.trim();
   if (!t || streaming) return;
   let c = activeChat();
   if (!c) {
     c = { id: uid(), title: t.length > 44 ? t.slice(0, 44).trimEnd() + '…' : t, at: Date.now(), msgs: [] };
     store.chats.unshift(c); store.activeId = c.id;
+    syncChatUrl(c.id);
   }
   const att = pendAtts.slice(); pendAtts = [];
   const image = FL.files[0] || null; FL.files = [];
   renderAttach();
-  const um = { r: 'u', t, ...(att.length ? { att } : {}) };
+  const um = { r: 'u', t, ...(att.length ? { att } : {}), ...(image ? { img: image } : {}) };
   c.msgs.push(um);
   if (col.querySelector('.empty')) col.innerHTML = '';
   col.appendChild(userNode(um));
@@ -2245,17 +1959,23 @@ send = function() {
   stick = true; scrollBottom(true);
   FL.pendingImage = image;
   streamChat(c, t);
-};
+}
 
-regenerate = function(c, msgEl) {
+function regenerate(c, msgEl) {
   if (streaming) return;
   let ui = c.msgs.length - 1;
   while (ui >= 0 && c.msgs[ui].r !== 'u') ui--;
   if (ui < 0) return;
-  const prev = c.msgs[ui].t;
-  c.msgs.pop(); msgEl.remove(); save();
-  streamChat(c, prev);
-};
+  const prevMsg = c.msgs[ui];
+  if (cook.active && /^(next|done|continue|ready)[\s!.]*$/i.test(prevMsg.t.trim())) cook.step = Math.max(0, cook.step - 1);
+  if (msgEl?.dataset.ephemeral !== '1' && c.msgs[c.msgs.length - 1]?.r === 'a') {
+    c.msgs.pop();
+  }
+  msgEl?.remove();
+  save();
+  FL.pendingImage = prevMsg.img || null;
+  streamChat(c, prevMsg.t);
+}
 
 /* attach → real image file (feeds the vision model) */
  $('#btnAttach').onclick = () => {
@@ -2335,12 +2055,12 @@ function renderLiveTranscript() {
     list.push({ role: LIVE.activeTurn.role, text: LIVE.activeTurn.text });
   }
   if (!list.length) {
-    el.innerHTML = '<div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Foodlens will guide you by voice.</div>';
+    el.innerHTML = '<div class="live-t-empty">Point your camera at what you are cooking and speak naturally — Food Hook will guide you by voice.</div>';
     return;
   }
   el.innerHTML = list.map(t =>
     `<div class="live-turn ${t.role === 'ai' ? 'ai' : 'user'}">` +
-      `<span class="live-turn-who">${t.role === 'ai' ? 'Foodlens' : 'You'}</span>` +
+      `<span class="live-turn-who">${t.role === 'ai' ? 'Food Hook' : 'You'}</span>` +
       `<div class="live-turn-txt">${esc(t.text.trim())}</div>` +
     `</div>`
   ).join('');
@@ -2584,7 +2304,7 @@ async function startLiveCall() {
     video.srcObject = stream;
     video.play().catch(() => {});
 
-    setLiveStatus('connecting', 'Connecting to Foodlens Live…');
+    setLiveStatus('connecting', 'Connecting to Food Hook Live…');
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (AudioCtx) {
@@ -2772,12 +2492,12 @@ function renderVcTranscript() {
     list.push({ role: VC.activeTurn.role, text: VC.activeTurn.text });
   }
   if (!list.length) {
-    el.innerHTML = '<div class="live-t-empty">Speak into your microphone or type a message below — Foodlens replies by voice in real time.</div>';
+    el.innerHTML = '<div class="live-t-empty">Speak into your microphone or type a message below — Food Hook replies by voice in real time.</div>';
     return;
   }
   el.innerHTML = list.map(t =>
     `<div class="live-turn ${t.role === 'ai' ? 'ai' : 'user'}">` +
-      `<span class="live-turn-who">${t.role === 'ai' ? 'Foodlens' : 'You'}</span>` +
+      `<span class="live-turn-who">${t.role === 'ai' ? 'Food Hook' : 'You'}</span>` +
       `<div class="live-turn-txt">${esc(t.text.trim())}</div>` +
     `</div>`
   ).join('');
@@ -2806,9 +2526,9 @@ function flushVcTurn() {
 function updateVcIdleState() {
   if (!VC.active || VC.hadError || !VC.ready) return;
   if (VC.activeSources.size > 0) {
-    setVcStatus('speaking', 'Speaking', 'Foodlens is speaking', 'Listen for your next cooking cue — interrupt anytime.');
+    setVcStatus('speaking', 'Speaking', 'Food Hook is speaking', 'Listen for your next cooking cue — interrupt anytime.');
   } else if (!VC.micReady) {
-    setVcStatus('listening', 'Text & voice', 'Ready — type or tap a prompt', 'No mic connected — type below and hear Foodlens speak.');
+    setVcStatus('listening', 'Text & voice', 'Ready — type or tap a prompt', 'No mic connected — type below and hear Food Hook speak.');
   } else if (VC.muted) {
     setVcStatus('muted', 'Muted', 'Microphone muted', 'Tap Unmute when you are ready to talk, or type below.');
   } else {
@@ -3107,7 +2827,7 @@ async function startVoiceCall() {
   $('#vcTimer').textContent = '00:00';
   renderVcTranscript();
   updateVcButtons();
-  setVcStatus('connecting', 'Connecting…', 'Starting your voice call…', 'Connecting to Foodlens voice coaching — no camera needed.');
+  setVcStatus('connecting', 'Connecting…', 'Starting your voice call…', 'Connecting to Food Hook voice coaching — no camera needed.');
 
   const overlay = $('#voiceCallOverlay');
   overlay.classList.add('show');
@@ -3139,8 +2859,8 @@ async function startVoiceCall() {
   } catch (micErr) {
     if (!VC.active) return;
     const micMsg = micErr && micErr.name === 'NotAllowedError'
-      ? 'Microphone permission was denied — type below to chat and hear Foodlens speak.'
-      : `Microphone unavailable (${(micErr && micErr.message) || 'not found'}) — type below and hear Foodlens speak.`;
+      ? 'Microphone permission was denied — type below to chat and hear Food Hook speak.'
+      : `Microphone unavailable (${(micErr && micErr.message) || 'not found'}) — type below and hear Food Hook speak.`;
     showVcError(micMsg, true);
     updateVcButtons();
   }
@@ -3165,7 +2885,7 @@ async function startVoiceCall() {
         try {
           ws.send(JSON.stringify({
             type: 'text',
-            text: '[Voice call connected] Greet the user warmly in one short sentence as Foodlens and ask what they are cooking today.'
+            text: '[Voice call connected] Greet the user warmly in one short sentence as Food Hook and ask what they are cooking today.'
           }));
         } catch (e) {}
       }
@@ -3290,7 +3010,51 @@ window.addEventListener('pagehide', () => {
   if (VC.active) endVoiceCall();
 });
 
+async function loadDeepLinkChat() {
+  const match = location.pathname.match(/^\/c\/([^/]+)/);
+  if (!match) return;
+  let chatId = '';
+  try { chatId = decodeURIComponent(match[1]); } catch (e) { chatId = match[1]; }
+  if (!chatId) return;
+
+  if (store.chats.some(c => c.id === chatId)) {
+    store.activeId = chatId;
+    renderSidebarSafe();
+    renderChat();
+    return;
+  }
+
+  for (const url of [
+    '/api/history/' + encodeURIComponent(chatId) + '?sessionId=' + encodeURIComponent(FL.sid),
+    '/api/shared/' + encodeURIComponent(chatId)
+  ]) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) continue;
+      const data = await r.json();
+      const full = data && data.chat;
+      if (!full || !full.id) continue;
+      if (!store.chats.some(c => c.id === full.id)) {
+        store.chats.unshift({
+          id: full.id,
+          title: full.title || 'Shared chat',
+          at: full.updatedAt || Date.now(),
+          msgs: (full.messages || []).map(m => ({ r: m.role === 'user' ? 'u' : 'a', t: m.content }))
+        });
+      }
+      store.activeId = full.id;
+      safePersistStore();
+      renderSidebarSafe();
+      renderChat();
+      return;
+    } catch (e) {}
+  }
+
+  toast('Shared chat not found');
+}
+
 loadSession();
+loadDeepLinkChat();
 </script>
 </body>
 </html>

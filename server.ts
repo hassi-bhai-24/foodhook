@@ -14,6 +14,8 @@ import {
   getChat,
   saveChat,
   deleteChatById,
+  markChatShared,
+  getSharedChat,
   getUserProfile,
   upsertUserProfile,
 } from './src/server/db.ts';
@@ -276,6 +278,56 @@ async function startServer(): Promise<void> {
     res.json({ ok: true });
   });
 
+  app.post('/api/history/:id/share', (req: Request, res: Response) => {
+    const chatId = req.params.id;
+    if (!CHAT_ID_RE.test(chatId)) {
+      res.status(400).json({ error: 'Invalid chat ID.' });
+      return;
+    }
+    const body = req.body as { sessionId?: unknown; chat?: { id?: unknown; title?: unknown; updatedAt?: unknown; messages?: unknown } };
+    const owner = resolveOwner(req, body?.sessionId ?? req.query.sessionId);
+    if (!owner) {
+      res.status(400).json({ error: 'Missing or invalid sessionId.' });
+      return;
+    }
+    if (body?.chat && Array.isArray(body.chat.messages)) {
+      try {
+        saveChat(owner.ownerId, owner.ownerType, {
+          id: chatId,
+          title: typeof body.chat.title === 'string' ? body.chat.title : 'New chat',
+          updatedAt: typeof body.chat.updatedAt === 'number' ? body.chat.updatedAt : Date.now(),
+          messages: body.chat.messages as Array<{ role: 'user' | 'assistant'; content: string }>,
+        });
+      } catch (err) {
+        if ((err as Error).message === 'FORBIDDEN_CHAT_OWNER') {
+          res.status(403).json({ error: 'You do not have access to this chat.' });
+          return;
+        }
+        throw err;
+      }
+    }
+    const ok = markChatShared(chatId, owner.ownerId, owner.ownerType);
+    if (!ok) {
+      res.status(404).json({ error: 'Chat not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  });
+
+  app.get('/api/shared/:id', (req: Request, res: Response) => {
+    const chatId = req.params.id;
+    if (!CHAT_ID_RE.test(chatId)) {
+      res.status(400).json({ error: 'Invalid chat ID.' });
+      return;
+    }
+    const chat = getSharedChat(chatId);
+    if (!chat) {
+      res.status(404).json({ error: 'Shared chat not found.' });
+      return;
+    }
+    res.json({ chat });
+  });
+
   /* ---------------- Main Chat (SSE) ---------------- */
   app.post('/api/chat', async (req: Request, res: Response, next: NextFunction) => {
     try {
@@ -305,8 +357,9 @@ async function startServer(): Promise<void> {
 
       const rateKey = `chat:${user ? user.id : sid}:${req.ip || 'unknown'}`;
       const limit = checkRateLimit(rateKey, 30, 1000);
-      if (!limit.allowed) {
-        res.status(429).json({ error: limit.message || 'Slow down a bit — try again in a minute.' });
+      const ipLimit = checkRateLimit(`chat-ip:${req.ip || 'unknown'}`, 40, 1200);
+      if (!limit.allowed || !ipLimit.allowed) {
+        res.status(429).json({ error: limit.message || ipLimit.message || 'Slow down a bit — try again in a minute.' });
         return;
       }
 
@@ -493,6 +546,18 @@ async function startServer(): Promise<void> {
     });
   });
 
+  /* ---------------- SEO Sitemap ---------------- */
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    res.type('application/xml; charset=utf-8').send(
+      '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        '  <url>\n' +
+        '    <loc>https://food-hook.ai.studio/</loc>\n' +
+        '  </url>\n' +
+        '</urlset>\n'
+    );
+  });
+
   /* ---------------- Frontend Serving ---------------- */
   let viteServer: { close: () => Promise<void> } | null = null;
   if (process.env.NODE_ENV !== 'production') {
@@ -578,7 +643,7 @@ async function startServer(): Promise<void> {
   });
 
   httpServer.on('error', (err) => {
-    console.error('Foodlens HTTP server error:', err instanceof Error ? err.message : String(err));
+    console.error('Food Hook HTTP server error:', err instanceof Error ? err.message : String(err));
   });
 
   const shutdown = () => {
@@ -597,7 +662,7 @@ async function startServer(): Promise<void> {
   process.once('SIGINT', shutdown);
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Foodlens listening on http://0.0.0.0:${PORT}`);
+    console.log(`Food Hook listening on http://0.0.0.0:${PORT}`);
   });
 }
 
@@ -609,6 +674,6 @@ process.on('unhandledRejection', (reason) => {
 });
 
 startServer().catch((err) => {
-  console.error('Failed to start Foodlens server:', err instanceof Error ? err.message : 'unknown error');
+  console.error('Failed to start Food Hook server:', err instanceof Error ? err.message : 'unknown error');
   process.exit(1);
 });

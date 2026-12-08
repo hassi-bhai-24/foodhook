@@ -9,7 +9,7 @@ export const TTS_MODEL = 'canopylabs/orpheus-v1-english';
 export const ALLOWED_TTS_VOICES = ['autumn', 'diana', 'hannah', 'austin', 'daniel', 'troy'] as const;
 export type OrpheusVoice = (typeof ALLOWED_TTS_VOICES)[number];
 
-export const SYSTEM_PROMPT = `You are FOODLENS, a friendly food-only assistant. You help with recipes, cooking, nutrition, food healthiness, food safety, storage, and whether a food suits a person's age. You know nothing else, and you never pretend to.
+export const SYSTEM_PROMPT = `You are FOOD HOOK, a friendly food-only assistant. You help with recipes, cooking, nutrition, food healthiness, food safety, storage, and whether a food suits a person's age. You know nothing else, and you never pretend to.
 
 SCOPE — FOOD ONLY. If the user asks about anything not related to food, eating, cooking, nutrition, or health through food, decline in one short sentence and steer back to food. Example: "I only know food — ask me about a recipe, a dish, or whether something is good for you."
 
@@ -153,6 +153,61 @@ function friendlyGroqError(status: number, bodyText: string): string {
   return 'The kitchen hit a snag — please try again in a moment.';
 }
 
+const RETRYABLE_BACKOFF_MS = [1200, 2600, 5200];
+
+function sleepWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
+  if (signal?.aborted) {
+    return Promise.reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+  }
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(Object.assign(new Error('Aborted'), { name: 'AbortError' }));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+function parseRetryAfterMs(headerVal: string | null, fallbackMs: number): number {
+  if (!headerVal) return fallbackMs;
+  const secs = Number(headerVal);
+  if (Number.isFinite(secs) && secs >= 0) {
+    return Math.min(Math.max(Math.round(secs * 1000), 400), 8000);
+  }
+  return fallbackMs;
+}
+
+async function fetchGroqWithRetry(
+  url: string,
+  init: RequestInit,
+  signal?: AbortSignal
+): Promise<globalThis.Response> {
+  let attempt = 0;
+  while (true) {
+    const res = await fetch(url, {
+      ...init,
+      ...(signal ? { signal } : {}),
+    });
+    if (res.status !== 429 || attempt >= RETRYABLE_BACKOFF_MS.length) {
+      return res;
+    }
+    const baseDelay = RETRYABLE_BACKOFF_MS[attempt];
+    const jitter = Math.floor(Math.random() * 350);
+    const waitMs = parseRetryAfterMs(res.headers.get('retry-after'), baseDelay) + jitter;
+    try {
+      await res.body?.cancel();
+    } catch {
+      // Ignore cancel error before retry
+    }
+    attempt += 1;
+    await sleepWithAbort(waitMs, signal);
+  }
+}
+
 export async function streamChatToSse(params: {
   apiKey: string;
   messages: ChatInputMessage[];
@@ -208,21 +263,24 @@ export async function streamChatToSse(params: {
       return;
     }
 
-    const groqRes = await fetch(`${GROQ_BASE}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
+    const groqRes = await fetchGroqWithRetry(
+      `${GROQ_BASE}/chat/completions`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [...systemMessages, ...formattedMessages],
+          temperature: 0.4,
+          max_tokens: voice ? 220 : 1200,
+          stream: true,
+        }),
       },
-      body: JSON.stringify({
-        model,
-        messages: [...systemMessages, ...formattedMessages],
-        temperature: 0.4,
-        max_tokens: voice ? 220 : 1200,
-        stream: true,
-      }),
-      signal,
-    });
+      signal
+    );
 
     if (!groqRes.ok || !groqRes.body) {
       const errText = await groqRes.text().catch(() => '');
@@ -348,12 +406,15 @@ export async function transcribeAudio(params: {
   form.append('model', STT_MODEL);
   form.append('response_format', 'json');
 
-  const res = await fetch(`${GROQ_BASE}/audio/transcriptions`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}` },
-    body: form,
-    signal: AbortSignal.timeout(30_000),
-  });
+  const res = await fetchGroqWithRetry(
+    `${GROQ_BASE}/audio/transcriptions`,
+    {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}` },
+      body: form,
+    },
+    AbortSignal.timeout(45_000)
+  );
 
   if (!res.ok) {
     const errText = await res.text().catch(() => '');
@@ -508,20 +569,23 @@ export async function synthesizeSpeech(params: {
 
   const buffers: Buffer[] = [];
   for (const chunk of chunks) {
-    const res = await fetch(`${GROQ_BASE}/audio/speech`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
+    const res = await fetchGroqWithRetry(
+      `${GROQ_BASE}/audio/speech`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: TTS_MODEL,
+          voice: selectedVoice,
+          input: chunk,
+          response_format: 'wav',
+        }),
       },
-      body: JSON.stringify({
-        model: TTS_MODEL,
-        voice: selectedVoice,
-        input: chunk,
-        response_format: 'wav',
-      }),
-      signal: AbortSignal.timeout(20_000),
-    });
+      AbortSignal.timeout(35_000)
+    );
 
     if (!res.ok) {
       const errText = await res.text().catch(() => '');

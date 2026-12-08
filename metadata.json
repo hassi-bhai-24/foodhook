@@ -1,6 +1,6 @@
 {
-  "name": "Foodlens",
-  "description": "FOODLENS — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.",
+  "name": "Food Hook",
+  "description": "FOOD HOOK — everything about food, answered: recipes, live cook-alongs, health checks, nutrition estimates, and age-fit guidance.",
   "requestFramePermissions": ["camera", "microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

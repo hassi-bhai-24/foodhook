@@ -1,12 +1,26 @@
 import crypto from 'node:crypto';
 import type { Request, Response } from 'express';
-import { getUserById, migrateGuestChatsToUser, upsertGoogleUser, type DbUser } from './db.ts';
+import {
+  getOrCreateSetting,
+  getUserById,
+  migrateGuestChatsToUser,
+  upsertGoogleUser,
+  type DbUser,
+} from './db.ts';
 
 const COOKIE_NAME = 'fl_session';
 const STATE_COOKIE_NAME = 'fl_oauth_state';
 const SESSION_TTL_MS = 30 * 86400_000;
 
-const RUNTIME_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+let cachedSessionSecret: string | null = null;
+
+function getSessionSecret(): string {
+  const envSecret = process.env.SESSION_SECRET?.trim();
+  if (envSecret) return envSecret;
+  if (cachedSessionSecret) return cachedSessionSecret;
+  cachedSessionSecret = getOrCreateSetting('session_secret', () => crypto.randomBytes(32).toString('hex'));
+  return cachedSessionSecret;
+}
 
 interface SessionPayload {
   uid: string;
@@ -16,11 +30,12 @@ interface SessionPayload {
 interface StatePayload {
   nonce: string;
   sid: string;
+  origin: string;
   exp: number;
 }
 
 function signData(payloadB64: string): string {
-  return crypto.createHmac('sha256', RUNTIME_SECRET).update(payloadB64).digest('base64url');
+  return crypto.createHmac('sha256', getSessionSecret()).update(payloadB64).digest('base64url');
 }
 
 function encodeToken(obj: object): string {
@@ -112,6 +127,29 @@ function getBaseUrl(req: Request): string {
   return `${proto}://${host}`;
 }
 
+function resolveTrustedOrigin(req: Request): string {
+  const fallbackOrigin = new URL(getBaseUrl(req)).origin;
+  const candidate = req.headers.origin || req.headers.referer;
+  if (!candidate || typeof candidate !== 'string') return fallbackOrigin;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return fallbackOrigin;
+    const reqHost = ((req.headers['x-forwarded-host'] as string) || req.headers.host || '').split(',')[0].trim();
+    if (
+      parsed.origin === fallbackOrigin ||
+      (reqHost && parsed.host === reqHost) ||
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname === 'food-hook.ai.studio'
+    ) {
+      return parsed.origin;
+    }
+  } catch {
+    return fallbackOrigin;
+  }
+  return fallbackOrigin;
+}
+
 export function handleAuthSession(req: Request, res: Response): void {
   const user = getAuthenticatedUser(req);
   if (!user) {
@@ -143,6 +181,7 @@ export function handleAuthLogin(req: Request, res: Response): void {
   const stateObj: StatePayload = {
     nonce: crypto.randomBytes(16).toString('hex'),
     sid: guestSid,
+    origin: resolveTrustedOrigin(req),
     exp: Date.now() + 10 * 60_000,
   };
   const stateToken = encodeToken(stateObj);
@@ -226,18 +265,20 @@ export async function handleAuthCallback(req: Request, res: Response): Promise<v
     setAuthCookie(req, res, COOKIE_NAME, sessionToken, SESSION_TTL_MS);
     setAuthCookie(req, res, STATE_COOKIE_NAME, '', 0);
 
+    const targetOrigin = statePayload.origin || new URL(getBaseUrl(req)).origin;
+
     res.send(`<!DOCTYPE html>
 <html>
 <body>
 <script>
   if (window.opener) {
-    window.opener.postMessage({ type: 'OAUTH_AUTH_SUCCESS' }, '*');
+    window.opener.postMessage({ type: 'OAUTH_AUTH_SUCCESS' }, ${JSON.stringify(targetOrigin)});
     window.close();
   } else {
     window.location.href = '/';
   }
 </script>
-<p>Signed in to Foodlens. You can close this window.</p>
+<p>Signed in to Food Hook. You can close this window.</p>
 </body>
 </html>`);
   } catch {

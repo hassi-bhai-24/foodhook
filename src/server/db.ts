@@ -96,13 +96,39 @@ export function getDb(): DatabaseSync {
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS app_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_chats_owner ON chats(owner_id, owner_type, updated_at DESC);
     CREATE INDEX IF NOT EXISTS idx_messages_chat ON messages(chat_id, created_at ASC);
     CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
   `);
 
+  const chatCols = db.prepare('PRAGMA table_info(chats)').all() as Array<{ name: string }>;
+  if (!chatCols.some((c) => c.name === 'is_shared')) {
+    db.exec('ALTER TABLE chats ADD COLUMN is_shared INTEGER NOT NULL DEFAULT 0');
+  }
+
   cleanupExpiredGuests();
   return db;
+}
+
+export function getOrCreateSetting(key: string, createValue: () => string): string {
+  const conn = getDb();
+  const existing = conn.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as
+    | { value: string }
+    | undefined;
+  if (existing?.value) return existing.value;
+  const created = createValue();
+  conn
+    .prepare('INSERT OR IGNORE INTO app_settings (key, value) VALUES (?, ?)')
+    .run(key, created);
+  const row = conn.prepare('SELECT value FROM app_settings WHERE key = ?').get(key) as
+    | { value: string }
+    | undefined;
+  return row?.value || created;
 }
 
 export function cleanupExpiredGuests(): void {
@@ -267,6 +293,34 @@ export function deleteChatById(chatId: string, ownerId: string, ownerType: 'user
     .prepare('DELETE FROM chats WHERE id = ? AND owner_id = ? AND owner_type = ?')
     .run(chatId, ownerId, ownerType);
   return Number(result.changes) > 0;
+}
+
+export function markChatShared(chatId: string, ownerId: string, ownerType: 'user' | 'guest'): boolean {
+  const conn = getDb();
+  const result = conn
+    .prepare('UPDATE chats SET is_shared = 1 WHERE id = ? AND owner_id = ? AND owner_type = ?')
+    .run(chatId, ownerId, ownerType);
+  return Number(result.changes) > 0;
+}
+
+export function getSharedChat(chatId: string): ChatFull | null {
+  const conn = getDb();
+  const chat = conn
+    .prepare('SELECT id, title, updated_at FROM chats WHERE id = ? AND is_shared = 1')
+    .get(chatId) as { id: string; title: string; updated_at: string } | undefined;
+  if (!chat) return null;
+
+  const msgs = conn
+    .prepare('SELECT id, role, content, created_at FROM messages WHERE chat_id = ? ORDER BY rowid ASC')
+    .all(chatId) as Array<{ id: string; role: 'user' | 'assistant'; content: string; created_at: string }>;
+
+  return {
+    id: chat.id,
+    title: chat.title,
+    updated_at: chat.updated_at,
+    updatedAt: Date.parse(chat.updated_at) || Date.now(),
+    messages: msgs.map((m) => ({ role: m.role, content: m.content })),
+  };
 }
 
 export function getUserProfile(userId: string): UserProfile | null {
