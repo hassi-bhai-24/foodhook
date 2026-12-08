@@ -1,6 +1,6 @@
 # Food Hook
 
-Food Hook (formerly Foodlens) is a food-only AI chatbot. Ask it anything about food — recipes, nutrition, health checks, storage, and live cook-along calls — and it answers only about food.
+Food Hook is a food-only AI chatbot. Ask it anything about food — recipes, nutrition, health checks, storage, and live cook-along calls — and it answers only about food.
 
 ## Try it
 
