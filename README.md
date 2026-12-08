@@ -34,4 +34,3 @@ Open the live app in your browser — no sign-in needed, Guest mode works:
 
 React + Vite + TypeScript frontend, Express + WebSocket backend (see `server.ts`), deployed via Google AI Studio.
 
-View the app in AI Studio: https://ai.studio/apps/ee7c0882-c1be-4d6e-abf9-5e0b2e15270f
